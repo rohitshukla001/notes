@@ -85,18 +85,24 @@ first. The topic rail filters the list, everything expands or collapses at once,
 and the query and topic both live in the URL, so a result can be shared as a
 link.
 
+Documents open in the site's own viewer, `viewer.html`, built on PDF.js. It has
+page navigation, zoom with fit-to-page and fit-to-width, search with highlighted
+matches, download, print, full screen, document information and keyboard
+shortcuts. It only opens PDFs served from this site.
+
 Every document sits in the markup, so the library browses and every link works
-with JavaScript switched off. JavaScript adds search, filtering and the feedback
-form on top of that.
+with JavaScript switched off. Without JavaScript a link opens the PDF directly.
+JavaScript adds search, filtering, the viewer and the feedback form on top of
+that.
 
 Two themes. The choice persists, and the page follows the operating system until
 it is overridden. Contrast is verified at WCAG 2.2 AA in both.
 
-On phones the topic rail is hidden and the accordion carries the navigation.
+On phones the topic rail becomes a row of chips that scrolls sideways.
 
 ## Topics
 
-Java & Spring, Go, System design, Infra & ops, SQL & data, DSA, Web, Interview &
+Java & Spring, System design, Infra & ops, SQL & data, DSA, Web, Interview &
 career, AI, Workplace, Personal.
 
 The rail shows a live count for each. Those numbers are not repeated here,
@@ -107,6 +113,7 @@ because a number in a README goes stale the first time a document is added.
 ```
 notes/
 ├── index.html                 The library. Every document is in this markup.
+├── viewer.html                The document viewer, opened as viewer.html?file=/guide/x.pdf
 ├── myPersonalDocs.html        Workplace documents, reachable by URL only
 ├── robots.txt                 Disallow: /
 ├── site.webmanifest           Icons and colours for an installed shortcut
@@ -116,9 +123,12 @@ notes/
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css         Design tokens, both themes, base styles
-│   │   └── library.css        Components
+│   │   ├── library.css        Components
+│   │   └── viewer.css         Document viewer
 │   ├── js/
-│   │   └── library.js         Search, filtering, accordion, theme, feedback
+│   │   ├── library.js         Search, filtering, accordion, theme, feedback
+│   │   └── viewer.js          Document viewer
+│   ├── vendor/pdfjs/          PDF.js 4.10.38, copied from npm, see VERSION
 │   └── fonts/                 Calibri, self-hosted (woff2 upright, ttf italics)
 │
 ├── guide/                     Interview revision documents, and the stylesheet
@@ -187,7 +197,7 @@ Then open `http://localhost:8000`.
 ## Stack
 
 Plain HTML, CSS and JavaScript. No framework, no bundler, no CDN. Calibri is
-self-hosted, and the feedback form posts to the EmailJS REST API rather than
+self-hosted, PDF.js is vendored under `assets/vendor/pdfjs/`, and the feedback form posts to the EmailJS REST API rather than
 loading their SDK. What is in git is what ships.
 
 That form needs a live EmailJS connection. A 412 response means the Gmail grant

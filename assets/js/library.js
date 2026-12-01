@@ -52,6 +52,17 @@
   var byTopic = {};
   topics.forEach(function (t) { byTopic[t.id] = t; });
 
+  // Open this site's PDFs in the document viewer. The markup keeps the direct
+  // PDF link, so every document still opens with JavaScript switched off.
+  topics.forEach(function (t) {
+    t.rows.forEach(function (r) {
+      var href = r.a.getAttribute('href');
+      if (!/^\/[^/].*\.pdf$/i.test(href)) return;
+      r.a.href = '/viewer.html?file=' + encodeURIComponent(href) +
+        '&title=' + encodeURIComponent(r.li.querySelector('.row-title').textContent.trim());
+    });
+  });
+
   var railLinks = Array.prototype.slice.call(railEl.querySelectorAll('.rail-link'));
   var manual = Object.create(null);
   var allExpanded = false;

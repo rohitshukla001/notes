@@ -13,6 +13,8 @@
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-raised:#FAFBFC;
   --surface-sunken:#F1F3F6; --surface-hover:#F3F4F8;
   --chrome:#F5FAFE;
+  --stage:#E9ECF1;
+  --page-shadow:0 1px 3px rgba(17,24,39,0.12), 0 4px 14px -4px rgba(17,24,39,0.14);
 
   /* Text. ink-muted keeps 6:1 on white; ink-subtle is for icons only. */
   --ink:#14161B; --ink-muted:#565C6B; --ink-subtle:#8B91A0; --ink-disabled:#B9BEC9;
@@ -76,6 +78,8 @@
       --bg:#0E0F13; --surface:#16181E; --surface-raised:#1B1E25;
       --surface-sunken:#111216; --surface-hover:#1F222A;
       --chrome:rgba(14,15,19,0.80);
+      --stage:#0A0B0E;
+      --page-shadow:0 1px 3px rgba(0,0,0,0.6), 0 6px 18px -4px rgba(0,0,0,0.6);
       --ink:#ECEDF2; --ink-muted:#A0A6B5; --ink-subtle:#6F7586; --ink-disabled:#454A56;
       --accent:#5E5CE6; --accent-hover:#6B69F0; --accent-strong:#ABACFF;
       --accent-soft:rgba(112,110,240,0.16); --accent-line:rgba(140,140,255,0.34); --on-accent:#FFFFFF;
@@ -99,6 +103,8 @@
   --bg:#0E0F13; --surface:#16181E; --surface-raised:#1B1E25;
   --surface-sunken:#111216; --surface-hover:#1F222A;
   --chrome:rgba(14,15,19,0.80);
+  --stage:#0A0B0E;
+  --page-shadow:0 1px 3px rgba(0,0,0,0.6), 0 6px 18px -4px rgba(0,0,0,0.6);
   --ink:#ECEDF2; --ink-muted:#A0A6B5; --ink-subtle:#6F7586; --ink-disabled:#454A56;
   --accent:#5E5CE6; --accent-hover:#6B69F0; --accent-strong:#ABACFF;
   --accent-soft:rgba(112,110,240,0.16); --accent-line:rgba(140,140,255,0.34); --on-accent:#FFFFFF;

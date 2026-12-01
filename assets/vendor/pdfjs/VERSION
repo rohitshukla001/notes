@@ -1,0 +1,3 @@
+pdfjs-dist 4.10.38 from npm (https://www.npmjs.com/package/pdfjs-dist), Apache-2.0.
+Copied unmodified apart from removing sourceMappingURL comments.
+Used by viewer.html. To upgrade, replace this folder from a newer pdfjs-dist.
