@@ -15,11 +15,12 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+# Upload and deploy run as separate jobs, as in GitHub's own Pages template.
+# In one job the deploy step looked up the artifact less than a second after
+# the upload and sometimes found nothing. A second job starts after the
+# upload job finishes, by which time the artifact is listed.
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -33,6 +34,13 @@ jobs:
         with:
           path: './'  # ✅ Deploying from the root where index.html is located
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
