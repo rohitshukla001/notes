@@ -146,6 +146,16 @@ body { overflow:hidden; }
   box-shadow:var(--page-shadow);
   border-radius:2px;
 }
+
+/* Dark pages (trial, opted in per document in viewer.js). The page image is
+   inverted and its hues turned back, so white paper becomes dark grey and
+   coloured code keeps roughly its colour. Printing is not affected. */
+:root[data-theme="dark"] .dark-pages .page { background-color:#1A1C22; }
+:root[data-theme="dark"] .dark-pages .canvasWrapper { filter:invert(0.9) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dark-pages .page { background-color:#1A1C22; }
+  :root:not([data-theme="light"]) .dark-pages .canvasWrapper { filter:invert(0.9) hue-rotate(180deg); }
+}
 /* The text layer is invisible text laid over the page image for selection.
    The site-wide ::selection rule gives selected text a colour, which made
    that hidden text show up on top of the page. Keep it transparent. */

@@ -11,6 +11,8 @@ const VENDOR = '/assets/vendor/pdfjs/';
 pdfjsLib.GlobalWorkerOptions.workerSrc = VENDOR + 'build/pdf.worker.min.mjs';
 
 const PRINT_DPI = 150;
+// Trial: these documents follow the dark theme too. Others keep white pages.
+const DARK_PAGE_FILES = ['/guide/keywords.pdf'];
 const $ = (id) => document.getElementById(id);
 
 const el = {
@@ -36,18 +38,33 @@ let toastTimer = null;
 
 // ---------- File from the URL ----------
 
+// The viewer normally runs at the PDF's own address (see sw.js), so the file is
+// the current path. viewer.html?file=/guide/x.pdf still works.
 // Only PDFs served from this site may be opened. Anything else is refused, so
 // the page cannot be used to load or advertise a document from another origin.
 function readRequest() {
   const params = new URLSearchParams(location.search);
-  const raw = params.get('file');
+  const raw = /\.pdf$/i.test(location.pathname) ? location.pathname : params.get('file');
   if (!raw) return { empty: true };
   let url;
   try { url = new URL(raw, location.origin); } catch { return { invalid: true }; }
   if (url.origin !== location.origin || !/\.pdf$/i.test(url.pathname)) return { invalid: true };
   const fileName = decodeURIComponent(url.pathname.split('/').pop());
-  const title = (params.get('title') || '').trim() || fileName.replace(/\.pdf$/i, '');
-  return { path: url.pathname, fileName, title };
+  const title = (params.get('title') || '').trim();
+  return { path: url.pathname, rawPath: url.pathname + '?raw', fileName, title };
+}
+
+// The document's title lives in the library markup, next to its link.
+async function libraryTitle(path) {
+  try {
+    const res = await fetch('/', { credentials: 'same-origin' });
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const link = doc.querySelector(`a[data-row][href="${CSS.escape(path)}"]`);
+    const title = link && link.querySelector('.row-title');
+    return title ? title.textContent.trim() : null;
+  } catch {
+    return null;
+  }
 }
 
 // ---------- States ----------
@@ -520,8 +537,11 @@ async function load() {
     return;
   }
 
-  setName(req.title);
-  el.download.href = req.path;
+  const fallbackName = req.fileName.replace(/\.pdf$/i, '');
+  if (req.title) setName(req.title);
+  else libraryTitle(req.path).then((t) => setName(t || fallbackName));
+  el.viewer.classList.toggle('dark-pages', DARK_PAGE_FILES.includes(req.path));
+  el.download.href = req.rawPath;
   el.download.setAttribute('download', req.fileName);
   showState({ title: 'Loading document…', spinner: true });
   setProgress(null);
@@ -545,7 +565,7 @@ async function load() {
     console.error(err);
     el.progress.hidden = true;
     const [title, text] = describeError(err);
-    showState({ title, text, actions: true, rawHref: err && err.name === 'PasswordException' ? req.path : null });
+    showState({ title, text, actions: true, rawHref: err && err.name === 'PasswordException' ? req.rawPath : null });
     return;
   }
 
@@ -560,5 +580,7 @@ async function load() {
   el.scroll.focus({ preventScroll: true });
   buildInfo(req).catch((err) => console.error(err));
 }
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 
 load();

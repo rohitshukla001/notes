@@ -85,10 +85,15 @@ first. The topic rail filters the list, everything expands or collapses at once,
 and the query and topic both live in the URL, so a result can be shared as a
 link.
 
-Documents open in the site's own viewer, `viewer.html`, built on PDF.js. It has
-page navigation, zoom with fit-to-page and fit-to-width, search with highlighted
-matches, download, print, full screen, document information and keyboard
-shortcuts. It only opens PDFs served from this site.
+Documents open in the site's own viewer, built on PDF.js, at the PDF's own
+address, for example `/guide/classes.pdf`. A service worker, `sw.js`, answers a
+page visit to any PDF on the site with `viewer.html`; GitHub Pages cannot
+rewrite URLs any other way. Add `?raw` to a PDF address to get the file itself.
+The worker is installed on the first visit to the site, so a PDF link opened
+before that shows the browser's own viewer. The viewer has page navigation,
+zoom with fit-to-page and fit-to-width, search with highlighted matches,
+download, print, full screen, document information and keyboard shortcuts. It
+only opens PDFs served from this site.
 
 Every document sits in the markup, so the library browses and every link works
 with JavaScript switched off. Without JavaScript a link opens the PDF directly.
@@ -113,7 +118,8 @@ because a number in a README goes stale the first time a document is added.
 ```
 notes/
 ├── index.html                 The library. Every document is in this markup.
-├── viewer.html                The document viewer, opened as viewer.html?file=/guide/x.pdf
+├── viewer.html                The document viewer, served at each PDF's address by sw.js
+├── sw.js                      Service worker that opens PDFs in the viewer
 ├── myPersonalDocs.html        Workplace documents, reachable by URL only
 ├── robots.txt                 Disallow: /
 ├── site.webmanifest           Icons and colours for an installed shortcut
