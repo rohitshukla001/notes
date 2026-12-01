@@ -161,7 +161,7 @@ already there:
 
 ```html
 <li data-keys="lowercase title, aliases, filename, topic id, kind">
-  <a class="row" href="/guide/your-file.pdf" target="_blank" rel="noopener" data-row>
+  <a class="row" href="/guide/your-file.pdf" data-row>
     <span class="row-title">Your title</span>
     <span class="row-kind">Cheat sheet</span>
   </a>
@@ -188,6 +188,14 @@ lines.
 
 One known gap: only the rendered PDFs are committed. The markdown sources are
 not in the repository, so editing a document means recovering its text first.
+
+## Releasing a CSS or JavaScript change
+
+GitHub Pages lets browsers keep files for ten minutes. The CSS and JavaScript
+links in `index.html`, `viewer.html` and `myPersonalDocs.html` end in `?v=2`.
+Raise that number in all three files whenever a CSS or JavaScript file changes,
+so a browser never pairs a new page with an old script. The service worker
+always checks for a newer `viewer.html`.
 
 ## Running it
 

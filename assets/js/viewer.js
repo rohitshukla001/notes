@@ -10,7 +10,7 @@ const { EventBus, PDFLinkService, PDFFindController, PDFViewer, LinkTarget, Find
 const VENDOR = '/assets/vendor/pdfjs/';
 pdfjsLib.GlobalWorkerOptions.workerSrc = VENDOR + 'build/pdf.worker.min.mjs';
 
-const PRINT_DPI = 150;
+const PRINT_DPI = 300;
 const $ = (id) => document.getElementById(id);
 
 const el = {
@@ -48,8 +48,7 @@ function readRequest() {
   try { url = new URL(raw, location.origin); } catch { return { invalid: true }; }
   if (url.origin !== location.origin || !/\.pdf$/i.test(url.pathname)) return { invalid: true };
   const fileName = decodeURIComponent(url.pathname.split('/').pop());
-  const title = (params.get('title') || '').trim();
-  return { path: url.pathname, rawPath: url.pathname + '?raw', fileName, title };
+  return { path: url.pathname, rawPath: url.pathname + '?raw', fileName };
 }
 
 // The document's title lives in the library markup, next to its link.
@@ -536,8 +535,7 @@ async function load() {
   }
 
   const fallbackName = req.fileName.replace(/\.pdf$/i, '');
-  if (req.title) setName(req.title);
-  else libraryTitle(req.path).then((t) => setName(t || fallbackName));
+  libraryTitle(req.path).then((t) => setName(t || fallbackName));
   el.download.href = req.rawPath;
   el.download.setAttribute('download', req.fileName);
   showState({ title: 'Loading document…', spinner: true });
@@ -577,6 +575,14 @@ async function load() {
   el.scroll.focus({ preventScroll: true });
   buildInfo(req).catch((err) => console.error(err));
 }
+
+// Coming from the library, go back in history so its search and open topics
+// are kept. Otherwise the link opens the library fresh.
+$('back').addEventListener('click', (e) => {
+  let fromLibrary = false;
+  try { fromLibrary = new URL(document.referrer).origin === location.origin; } catch {}
+  if (fromLibrary && history.length > 1) { e.preventDefault(); history.back(); }
+});
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 

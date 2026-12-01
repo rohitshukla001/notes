@@ -16,5 +16,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (!/\.pdf$/i.test(url.pathname) || url.searchParams.has('raw')) return;
-  event.respondWith(fetch('/viewer.html').catch(() => fetch(request)));
+  // no-cache: always check for a newer viewer.html, so it never pairs with
+  // older or newer CSS and JS than it names.
+  event.respondWith(fetch('/viewer.html', { cache: 'no-cache' }).catch(() => fetch(request)));
 });
