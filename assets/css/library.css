@@ -162,31 +162,31 @@ svg { flex:none; }
 .link-btn:hover { background:var(--accent-soft); }
 .link-btn:active { transform:translateY(1px); }
 
-.btn {
+/* Buttons share the brand mark's look: indigo gradient, white text. */
+.btn, .feedback-btn {
   display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2);
   height:var(--control-md); padding:0 var(--space-4);
-  border:1px solid var(--accent); background:var(--accent); color:var(--on-accent);
-  border-radius:var(--radius-md); cursor:pointer;
+  border:0; color:#FFFFFF; cursor:pointer;
+  background:linear-gradient(135deg, var(--brand-a), var(--brand-b));
+  border-radius:var(--radius-md);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), var(--shadow-sm);
   font-size:var(--text-sm); font-weight:var(--weight-semi);
-  transition:background var(--dur-fast) linear, border-color var(--dur-fast) linear,
-             color var(--dur-fast) linear;
+  transition:filter var(--dur-fast) linear, box-shadow var(--dur-base) var(--ease-out);
 }
-.btn:hover { background:var(--accent-hover); border-color:var(--accent-hover); }
-.btn:active { transform:translateY(1px); }
-.btn:focus-visible { outline:none; box-shadow:var(--ring); }
+.btn:hover, .feedback-btn:hover {
+  filter:brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), var(--shadow-md);
+}
+.btn:active, .feedback-btn:active { transform:translateY(1px); filter:brightness(0.96); }
+.btn:focus-visible, .feedback-btn:focus-visible {
+  outline:none; box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), var(--ring);
+}
 .btn:disabled { opacity:0.6; cursor:progress; }
-
-/* Secondary: same shape, neutral. Used where the action is not the main one. */
-.empty .btn {
-  border-color:var(--line-strong); background:var(--surface); color:var(--ink);
-  box-shadow:var(--shadow-xs);
-}
-.empty .btn:hover { background:var(--surface-hover); border-color:var(--ink-disabled); }
 
 /* Layout */
 .shell {
   flex:1; width:100%; max-width:var(--container); margin:0 auto;
-  padding:var(--space-5) var(--space-5) var(--space-8);
+  padding:var(--space-4) var(--space-5) var(--space-5);
   display:flex; align-items:flex-start; gap:var(--space-6);
 }
 
@@ -362,15 +362,14 @@ svg { flex:none; }
 .empty h2 {
   font-size:var(--text-xl); line-height:var(--lh-tight);
   font-weight:var(--weight-semi); letter-spacing:var(--tracking-tight);
-  margin-bottom:var(--space-2);
+  margin-bottom:var(--space-4);
 }
-.empty p { color:var(--ink-muted); margin-bottom:var(--space-5); max-width:60ch; }
 
 /* Footer */
-.site-foot { border-top:1px solid var(--line); background:var(--surface); }
+.site-foot { border-top:1px solid var(--line); background:var(--chrome); }
 .foot-inner {
   max-width:var(--container); margin:0 auto;
-  padding:var(--space-4) var(--space-5);
+  min-height:calc(var(--header-h) - 1px); padding:0 var(--space-5);
   display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3) var(--space-6);
 }
 .foot-inner p {
@@ -378,20 +377,7 @@ svg { flex:none; }
   color:var(--ink-muted); margin-right:auto; max-width:60ch;
 }
 
-.feedback-btn {
-  display:inline-flex; align-items:center; gap:var(--space-2);
-  min-height:var(--control-md); padding:0 var(--space-4);
-  border:1px solid var(--line-strong); cursor:pointer;
-  background:var(--surface); color:var(--ink);
-  border-radius:var(--radius-md); box-shadow:var(--shadow-xs);
-  font-size:var(--text-sm); font-weight:var(--weight-semi);
-  transition:background var(--dur-fast) linear, border-color var(--dur-fast) linear,
-             color var(--dur-fast) linear;
-}
-.feedback-btn:hover { background:var(--surface-hover); border-color:var(--ink-disabled); }
-.feedback-btn:active { transform:translateY(1px); }
-.feedback-btn:focus-visible { outline:none; box-shadow:var(--ring); border-color:var(--accent); }
-.feedback-icon { font-size:1rem; line-height:1; color:var(--accent); }
+.feedback-icon { font-size:1rem; line-height:1; }
 
 /* Feedback dialog */
 .feedback-popup {
@@ -485,7 +471,7 @@ textarea.form-control { min-height:6rem; resize:vertical; }
 @media (max-width: 48rem) {
   .shell {
     flex-direction:column; align-items:stretch;
-    padding:var(--space-4) var(--space-4) var(--space-7); gap:var(--space-3);
+    padding:var(--space-3) var(--space-4) var(--space-5); gap:var(--space-3);
   }
   .head-inner { padding:0 var(--space-4); gap:var(--space-3); }
   .topic-head { padding:var(--space-2) var(--space-3); }

@@ -12,7 +12,7 @@
   /* Surfaces: a cool neutral base, white cards, one step darker for wells. */
   --bg:#F6F7F9; --surface:#FFFFFF; --surface-raised:#FAFBFC;
   --surface-sunken:#F1F3F6; --surface-hover:#F3F4F8;
-  --chrome:rgba(255,255,255,0.82);
+  --chrome:#F5FAFE;
 
   /* Text. ink-muted keeps 6:1 on white; ink-subtle is for icons only. */
   --ink:#14161B; --ink-muted:#565C6B; --ink-subtle:#8B91A0; --ink-disabled:#B9BEC9;
@@ -20,7 +20,7 @@
   /* One accent, used for actions, focus and the current selection. */
   --accent:#5B5BD6; --accent-hover:#4C4CC6; --accent-strong:#4141B4;
   --accent-soft:#EEEFFD; --accent-line:#CDCEF6; --on-accent:#FFFFFF;
-  --brand-a:#7472F0; --brand-b:#4646C0;
+  --brand-a:#8886F6; --brand-b:#4646C0;
 
   --success:#15803D; --success-bg:#ECFBF1;
   --danger:#C42B2B;  --danger-bg:#FDF0F0;
@@ -79,7 +79,7 @@
       --ink:#ECEDF2; --ink-muted:#A0A6B5; --ink-subtle:#6F7586; --ink-disabled:#454A56;
       --accent:#5E5CE6; --accent-hover:#6B69F0; --accent-strong:#ABACFF;
       --accent-soft:rgba(112,110,240,0.16); --accent-line:rgba(140,140,255,0.34); --on-accent:#FFFFFF;
-      --brand-a:#8584FF; --brand-b:#5250D8;
+      --brand-a:#9B9AFF; --brand-b:#5250D8;
       --success:#4ADE80; --success-bg:rgba(74,222,128,0.10);
       --danger:#F87171;  --danger-bg:rgba(248,113,113,0.10);
       --line:rgba(255,255,255,0.08); --line-strong:rgba(255,255,255,0.14);
@@ -102,7 +102,7 @@
   --ink:#ECEDF2; --ink-muted:#A0A6B5; --ink-subtle:#6F7586; --ink-disabled:#454A56;
   --accent:#5E5CE6; --accent-hover:#6B69F0; --accent-strong:#ABACFF;
   --accent-soft:rgba(112,110,240,0.16); --accent-line:rgba(140,140,255,0.34); --on-accent:#FFFFFF;
-  --brand-a:#8584FF; --brand-b:#5250D8;
+  --brand-a:#9B9AFF; --brand-b:#5250D8;
   --success:#4ADE80; --success-bg:rgba(74,222,128,0.10);
   --danger:#F87171;  --danger-bg:rgba(248,113,113,0.10);
   --line:rgba(255,255,255,0.08); --line-strong:rgba(255,255,255,0.14);
