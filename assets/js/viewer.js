@@ -11,8 +11,6 @@ const VENDOR = '/assets/vendor/pdfjs/';
 pdfjsLib.GlobalWorkerOptions.workerSrc = VENDOR + 'build/pdf.worker.min.mjs';
 
 const PRINT_DPI = 150;
-// Trial: these documents follow the dark theme too. Others keep white pages.
-const DARK_PAGE_FILES = ['/guide/keywords.pdf'];
 const $ = (id) => document.getElementById(id);
 
 const el = {
@@ -300,7 +298,7 @@ if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) el.fullscr
 // ---------- Theme ----------
 
 // Same storage key as the library page, so the choice carries across both.
-// The document pages keep their own colours in either theme.
+// In dark mode the document pages turn dark too (see viewer.css).
 const THEME_KEY = 'notes:theme';
 const themeBtn = $('theme-toggle');
 
@@ -540,7 +538,6 @@ async function load() {
   const fallbackName = req.fileName.replace(/\.pdf$/i, '');
   if (req.title) setName(req.title);
   else libraryTitle(req.path).then((t) => setName(t || fallbackName));
-  el.viewer.classList.toggle('dark-pages', DARK_PAGE_FILES.includes(req.path));
   el.download.href = req.rawPath;
   el.download.setAttribute('download', req.fileName);
   showState({ title: 'Loading document…', spinner: true });
