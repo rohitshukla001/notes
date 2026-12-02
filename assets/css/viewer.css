@@ -246,6 +246,8 @@ body { overflow:hidden; }
 
 /* Phone: the page and zoom controls move to a second row. */
 @media (max-width: 48rem) {
+  /* Phones rarely print, and the browser already fills the screen. */
+  #print, #fullscreen { display:none; }
   .vbar {
     grid-template-columns:minmax(0, 1fr) auto;
     grid-template-areas:"start end" "center center";

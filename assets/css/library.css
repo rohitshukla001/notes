@@ -77,7 +77,7 @@ svg { flex:none; }
   transition:background var(--dur-fast) linear, color var(--dur-fast) linear;
 }
 
-.page { min-height:100vh; display:flex; flex-direction:column; background:var(--bg); }
+.site { min-height:100vh; display:flex; flex-direction:column; background:var(--bg); }
 
 .skip {
   position:absolute; left:var(--space-4); top:var(--space-3); z-index:var(--z-toast);

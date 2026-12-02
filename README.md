@@ -192,7 +192,7 @@ not in the repository, so editing a document means recovering its text first.
 ## Releasing a CSS or JavaScript change
 
 GitHub Pages lets browsers keep files for ten minutes. The CSS and JavaScript
-links in `index.html`, `viewer.html` and `myPersonalDocs.html` end in `?v=2`.
+links in `index.html`, `viewer.html` and `myPersonalDocs.html` end in `?v=3`.
 Raise that number in all three files whenever a CSS or JavaScript file changes,
 so a browser never pairs a new page with an old script. The service worker
 always checks for a newer `viewer.html`.
