@@ -7,7 +7,11 @@ globalThis.pdfjsLib = pdfjsLib;
 const { EventBus, PDFLinkService, PDFFindController, PDFViewer, LinkTarget, FindState } =
   await import('/assets/vendor/pdfjs/web/pdf_viewer.mjs');
 
-const { codeSwitch } = await import('/assets/js/code-switch.js?v=1');
+// The switcher is an extra, so a PDF must still open when its script cannot load.
+const { codeSwitch } = await import('/assets/js/code-switch.js?v=1').catch((err) => {
+  console.error(err);
+  return { codeSwitch: () => {} };
+});
 
 const VENDOR = '/assets/vendor/pdfjs/';
 pdfjsLib.GlobalWorkerOptions.workerSrc = VENDOR + 'build/pdf.worker.min.mjs';
