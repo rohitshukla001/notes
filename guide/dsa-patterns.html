@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en" data-code="java">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA (Data Structures and Algorithms) Patterns</title>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=3">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/var(--lh-base) var(--font-sans)}
+main,nav{max-width:52rem;margin:0 auto;padding:0 var(--space-4)}
+nav{display:flex;justify-content:space-between;gap:var(--space-4);padding-top:var(--space-4)}
+main{padding-bottom:var(--space-8)}
+a{color:var(--accent-strong)}
+h1,h2{line-height:var(--lh-tight)}
+h1{font-size:1.9rem}
+h2{font-size:1.4rem;margin-top:var(--space-7);padding-bottom:var(--space-2);border-bottom:1px solid var(--line-strong)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.85em;background:var(--surface-sunken);border-radius:var(--radius-sm);padding:0.1em 0.3em}
+pre{margin:0 0 var(--space-4);overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);line-height:1.45;tab-size:4}
+pre code{background:none;padding:0;font-size:0.82rem}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:var(--space-4) 0}
+th,td{border:1px solid var(--line-strong);padding:var(--space-2) var(--space-3);text-align:left;vertical-align:top}
+th{background:var(--surface-sunken)}
+.langs{display:flex;gap:var(--space-1);margin-bottom:var(--space-2)}
+.langs button{font:inherit;font-size:var(--text-sm);cursor:pointer;color:var(--ink-muted);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-full);padding:0.25rem 0.9rem}
+.langs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.langs button:focus-visible{outline:none;box-shadow:var(--ring)}
+.code pre{display:none}
+html[data-code="java"] .code pre[data-lang="java"],html[data-code="go"] .code pre[data-lang="go"],html[data-code="python"] .code pre[data-lang="python"]{display:block}
+.hljs-comment{color:var(--ink-muted);font-style:italic}
+.hljs-keyword{color:var(--h-dsa)}
+.hljs-string{color:var(--h-workplace)}
+.hljs-number,.hljs-literal{color:var(--h-java)}
+.hljs-title{color:var(--h-sql)}
+.hljs-type,.hljs-built_in{color:var(--h-career)}
+</style>
+<script>
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('notes:theme');if(t==='light'||t==='dark')r.setAttribute('data-theme',t);
+var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0)r.setAttribute('data-code',l);}catch(e){}})();
+</script>
+</head>
+<body>
+<nav><a href="/">&larr; All notes</a><a href="/guide/dsa-patterns.pdf">PDF (Java code)</a></nav>
+<main>
+<h1 id="dsa-data-structures-and-algorithms-patterns">DSA (Data Structures and Algorithms) Patterns</h1>
+<h2 id="how-to-choose-a-pattern">How to choose a pattern</h2>
+<p>We follow these steps before writing code.</p>
+<ol>
+<li><strong>Look at the data.</strong> It can be an array, a string, a linked list, a grid, a tree or a graph. We also check whether it is sorted, and whether the numbers can be negative.</li>
+<li><strong>Look at the question.</strong> We check what it asks for, such as a pair, a longest part, a count, every possible answer or the smallest cost.</li>
+<li><strong>Look at the limits.</strong> The size of the input tells us how slow our solution can be.</li>
+<li><strong>Say the simple solution first.</strong> Then we find the work that it repeats.</li>
+<li><strong>Choose the pattern that removes the repeated work.</strong> We explain the choice to the interviewer and then write the code.</li>
+</ol>
+<p>If the interviewer does not give the limits, we ask for them.</p>
+<table>
+<thead>
+<tr>
+<th>Input size n</th>
+<th>Time that is usually fine</th>
+<th>What we can use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Up to 10</td>
+<td>O(n!)</td>
+<td>Backtracking over every order</td>
+</tr>
+<tr>
+<td>Up to 20</td>
+<td>O(2ⁿ)</td>
+<td>Backtracking over every choice</td>
+</tr>
+<tr>
+<td>Up to 5,000</td>
+<td>O(n²)</td>
+<td>Two loops, or dynamic programming with two positions</td>
+</tr>
+<tr>
+<td>Up to 10,00,000</td>
+<td>O(n) or O(n log n)</td>
+<td>Sorting, hash map, two pointers, sliding window, stack, heap</td>
+</tr>
+<tr>
+<td>Very large, such as 10⁹</td>
+<td>O(log n) or O(1)</td>
+<td>Binary search or a formula</td>
+</tr>
+</tbody></table>
+<div></div><h2 id="words-in-the-problem">Words in the problem</h2>
+<p>This table is the quickest way to start. The words only suggest a pattern, so we still check the conditions given in that pattern&#39;s section.</p>
+<table>
+<thead>
+<tr>
+<th>The problem says</th>
+<th>Pattern to try</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;have we seen&quot;, &quot;how many times&quot;, &quot;find the matching value&quot;</td>
+<td><a href="#1-hash-map">Hash map</a></td>
+</tr>
+<tr>
+<td>&quot;sum between two positions&quot;, &quot;how many subarrays add up to k&quot;</td>
+<td><a href="#2-prefix-sum">Prefix sum</a></td>
+</tr>
+<tr>
+<td>&quot;sorted array&quot;, &quot;pair&quot;, &quot;from both ends&quot;, &quot;in place&quot;</td>
+<td><a href="#3-two-pointers">Two pointers</a></td>
+</tr>
+<tr>
+<td>&quot;longest&quot; or &quot;shortest&quot; subarray or substring with a condition</td>
+<td><a href="#4-sliding-window">Sliding window</a></td>
+</tr>
+<tr>
+<td>&quot;cycle&quot; or &quot;middle&quot; in a linked list</td>
+<td><a href="#5-fast-and-slow-pointers">Fast and slow pointers</a></td>
+</tr>
+<tr>
+<td>&quot;reverse the list&quot;, &quot;reorder the nodes&quot;</td>
+<td><a href="#6-linked-list-reversal">Linked list reversal</a></td>
+</tr>
+<tr>
+<td>&quot;matching brackets&quot;, &quot;undo&quot;, &quot;most recent first&quot;</td>
+<td><a href="#7-stack">Stack</a></td>
+</tr>
+<tr>
+<td>&quot;next greater&quot;, &quot;next smaller&quot;, &quot;days until it gets warmer&quot;</td>
+<td><a href="#8-monotonic-stack">Monotonic stack</a></td>
+</tr>
+<tr>
+<td>&quot;sorted&quot;, &quot;first position that&quot;, &quot;smallest value that works&quot;</td>
+<td><a href="#9-binary-search">Binary search</a></td>
+</tr>
+<tr>
+<td>&quot;top k&quot;, &quot;k-th largest&quot;, &quot;smallest so far&quot;</td>
+<td><a href="#10-heap">Heap</a></td>
+</tr>
+<tr>
+<td>&quot;meetings&quot;, &quot;bookings&quot;, &quot;start and end&quot;, &quot;overlap&quot;</td>
+<td><a href="#11-intervals">Intervals</a></td>
+</tr>
+<tr>
+<td>&quot;fewest steps&quot;, &quot;nearest&quot;, &quot;level by level&quot;</td>
+<td><a href="#12-breadth-first-search">BFS</a></td>
+</tr>
+<tr>
+<td>&quot;all connected cells&quot;, &quot;every path&quot;, &quot;depth of a tree&quot;</td>
+<td><a href="#13-depth-first-search">DFS</a></td>
+</tr>
+<tr>
+<td>&quot;must be done before&quot;, &quot;depends on&quot;, &quot;valid order&quot;</td>
+<td><a href="#14-topological-sort">Topological sort</a></td>
+</tr>
+<tr>
+<td>&quot;are these two connected&quot;, &quot;number of groups&quot;, &quot;links are added&quot;</td>
+<td><a href="#15-union-find">Union find</a></td>
+</tr>
+<tr>
+<td>&quot;prefix&quot;, &quot;starts with&quot;, &quot;suggest words&quot;</td>
+<td><a href="#16-trie">Trie</a></td>
+</tr>
+<tr>
+<td>&quot;all possible&quot;, &quot;every combination&quot;, &quot;place so that no two&quot;</td>
+<td><a href="#17-backtracking">Backtracking</a></td>
+</tr>
+<tr>
+<td>&quot;most meetings&quot;, &quot;can we reach&quot;, &quot;take the best one now&quot;</td>
+<td><a href="#18-greedy">Greedy</a></td>
+</tr>
+<tr>
+<td>&quot;how many ways&quot;, &quot;minimum cost&quot;, &quot;each choice affects the next&quot;</td>
+<td><a href="#19-dynamic-programming">Dynamic programming</a></td>
+</tr>
+<tr>
+<td>&quot;every number appears twice except one&quot;</td>
+<td><a href="#20-bit-manipulation">Bit manipulation</a></td>
+</tr>
+</tbody></table>
+<div><h2 id="1-hash-map">1. Hash map</h2>
+<p>A <strong>hash map</strong> stores keys with values, so we can find a key without searching the whole list.</p>
+<p>For example, a shop in Kanpur has items priced ₹8, ₹3, ₹11 and ₹5, and we must find two items whose total is exactly ₹16. For each price, we ask whether we have already seen 16 minus that price.</p>
+<p><strong>Signals.</strong> The problem asks us to find a value again and again, to count how many times something appears, to find repeated values, or to group items that share something. The data is usually not sorted. If we only need to know that a value exists, we use a hash set.</p>
+<p><strong>Why we need it.</strong> The simple solution compares every pair, which takes O(n²). A hash map remembers what we have seen, so one pass is enough and the time is O(n). The cost is extra memory.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">twoSum</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> target)</span> {
+    <span class="hljs-type">Map</span>&lt;Integer, Integer&gt; <span class="hljs-variable">seen</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();  <span class="hljs-comment">// value -&gt; index</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; a.length; i++) {
+        <span class="hljs-type">Integer</span> <span class="hljs-variable">j</span> <span class="hljs-operator">=</span> seen.get(target - a[i]);
+        <span class="hljs-keyword">if</span> (j != <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {j, i};
+        seen.put(a[i], i);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[<span class="hljs-number">0</span>];
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">twoSum</span><span class="hljs-params">(a []<span class="hljs-type">int</span>, target <span class="hljs-type">int</span>)</span></span> []<span class="hljs-type">int</span> {
+	seen := <span class="hljs-keyword">map</span>[<span class="hljs-type">int</span>]<span class="hljs-type">int</span>{} <span class="hljs-comment">// value -&gt; index</span>
+	<span class="hljs-keyword">for</span> i, x := <span class="hljs-keyword">range</span> a {
+		<span class="hljs-keyword">if</span> j, ok := seen[target-x]; ok {
+			<span class="hljs-keyword">return</span> []<span class="hljs-type">int</span>{j, i}
+		}
+		seen[x] = i
+	}
+	<span class="hljs-keyword">return</span> []<span class="hljs-type">int</span>{}
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">two_sum</span>(<span class="hljs-params">a, target</span>):
+    seen = {}                              <span class="hljs-comment"># value -&gt; index</span>
+    <span class="hljs-keyword">for</span> i, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(a):
+        <span class="hljs-keyword">if</span> target - x <span class="hljs-keyword">in</span> seen:
+            <span class="hljs-keyword">return</span> [seen[target - x], i]
+        seen[x] = i
+    <span class="hljs-keyword">return</span> []</code></pre>
+</div><p><strong>It does not fit</strong> when we need the keys in sorted order, or the nearest key to a value. A sorted map, such as Java&#39;s <code>TreeMap</code>, or a sorted array is better then.</p>
+</div><div><h2 id="2-prefix-sum">2. Prefix sum</h2>
+<p>A <strong>prefix sum</strong> is the total of all numbers from the start of an array up to a position.</p>
+<p>For example, the daily orders of a Chennai restaurant are <code>3, 4, -7, 7</code>, where a negative number means returns. We must count the runs of days whose total is exactly 7. There are three such runs.</p>
+<p><strong>Signals.</strong> The problem asks for the sum of a range many times, or for the number of subarrays with a given sum or a sum that divides by k.</p>
+<p><strong>Why we need it.</strong> Adding each range again takes a lot of repeated work. With prefix sums <code>p</code>, the sum from <code>l</code> to <code>r</code> is <code>p[r + 1] - p[l]</code>, so each question takes O(1).</p>
+<p>To count the runs with sum k, we keep a hash map of the earlier prefix sums. A run ending here has sum k when an earlier prefix sum is <code>sum - k</code>.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">countSubarrays</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> k)</span> {
+    <span class="hljs-type">Map</span>&lt;Integer, Integer&gt; <span class="hljs-variable">seen</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();  <span class="hljs-comment">// prefix sum -&gt; times seen</span>
+    seen.put(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>);
+    <span class="hljs-type">int</span> <span class="hljs-variable">sum</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, count = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : a) {
+        sum += x;
+        count += seen.getOrDefault(sum - k, <span class="hljs-number">0</span>);
+        seen.merge(sum, <span class="hljs-number">1</span>, Integer::sum);
+    }
+    <span class="hljs-keyword">return</span> count;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">countSubarrays</span><span class="hljs-params">(a []<span class="hljs-type">int</span>, k <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> {
+	seen := <span class="hljs-keyword">map</span>[<span class="hljs-type">int</span>]<span class="hljs-type">int</span>{<span class="hljs-number">0</span>: <span class="hljs-number">1</span>} <span class="hljs-comment">// prefix sum -&gt; times seen</span>
+	sum, count := <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+	<span class="hljs-keyword">for</span> _, x := <span class="hljs-keyword">range</span> a {
+		sum += x
+		count += seen[sum-k]
+		seen[sum]++
+	}
+	<span class="hljs-keyword">return</span> count
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_subarrays</span>(<span class="hljs-params">a, k</span>):
+    seen = {<span class="hljs-number">0</span>: <span class="hljs-number">1</span>}                          <span class="hljs-comment"># prefix sum -&gt; times seen</span>
+    total = count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
+        total += x
+        count += seen.<span class="hljs-title function_ invoke__">get</span>(total - k, <span class="hljs-number">0</span>)
+        seen[total] = seen.<span class="hljs-title function_ invoke__">get</span>(total, <span class="hljs-number">0</span>) + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> count</code></pre>
+</div><p><strong>It does not fit</strong> when the array keeps changing between questions, because we must build the sums again.</p>
+</div><div><h2 id="3-two-pointers">3. Two pointers</h2>
+<p><strong>Two pointers</strong> means keeping two positions in the data and moving them based on what we find.</p>
+<p>For example, the ticket prices <code>2, 4, 7, 11, 15</code> are sorted, and we must find two that add up to 15. We start with the smallest and the largest price, and we reach 4 and 11.</p>
+<p><strong>Signals.</strong> The array is sorted, or we may sort it. The problem asks for a pair or a group of three, compares both ends, or asks us to remove or move values in place.</p>
+<p><strong>Why we need it.</strong> If the total is too small, only moving the left pointer can make it bigger. If it is too big, only moving the right pointer can make it smaller. So one pass is enough, with O(n) time and no extra memory.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">pairInSorted</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> target)</span> {
+    <span class="hljs-type">int</span> <span class="hljs-variable">left</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, right = a.length - <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (left &lt; right) {
+        <span class="hljs-type">int</span> <span class="hljs-variable">sum</span> <span class="hljs-operator">=</span> a[left] + a[right];
+        <span class="hljs-keyword">if</span> (sum == target) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {left, right};
+        <span class="hljs-keyword">if</span> (sum &lt; target) left++;
+        <span class="hljs-keyword">else</span> right--;
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[<span class="hljs-number">0</span>];
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">pairInSorted</span><span class="hljs-params">(a []<span class="hljs-type">int</span>, target <span class="hljs-type">int</span>)</span></span> []<span class="hljs-type">int</span> {
+	left, right := <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a)<span class="hljs-number">-1</span>
+	<span class="hljs-keyword">for</span> left &lt; right {
+		sum := a[left] + a[right]
+		<span class="hljs-keyword">if</span> sum == target {
+			<span class="hljs-keyword">return</span> []<span class="hljs-type">int</span>{left, right}
+		}
+		<span class="hljs-keyword">if</span> sum &lt; target {
+			left++
+		} <span class="hljs-keyword">else</span> {
+			right--
+		}
+	}
+	<span class="hljs-keyword">return</span> []<span class="hljs-type">int</span>{}
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">pair_in_sorted</span>(<span class="hljs-params">a, target</span>):
+    left, right = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a) - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> left &lt; right:
+        total = a[left] + a[right]
+        <span class="hljs-keyword">if</span> total == target:
+            <span class="hljs-keyword">return</span> [left, right]
+        <span class="hljs-keyword">if</span> total &lt; target:
+            left += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:
+            right -= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> []</code></pre>
+</div><p><strong>It does not fit</strong> when the array is not sorted and we must return the original positions. Sorting loses them, so we use a hash map.</p>
+</div><div><h2 id="4-sliding-window">4. Sliding window</h2>
+<p>A <strong>sliding window</strong> is a continuous part of an array or string whose start and end move only forward.</p>
+<p>For example, we have daily expenses <code>4, 2, 1, 1, 3</code> in rupees, and we must find the longest run of days with a total of at most ₹5. The answer is 3 days.</p>
+<p><strong>Signals.</strong> The problem asks for the longest, shortest or best continuous part that follows a rule. The words &quot;subarray&quot; or &quot;substring&quot; appear together with &quot;at most&quot;, &quot;at least&quot;, &quot;no repeating&quot; or &quot;of size k&quot;.</p>
+<p><strong>Why we need it.</strong> Checking every part takes O(n²) or more. With a window, we add the new item at the right and remove items from the left until the rule is true again. Each item enters once and leaves once, so the time is O(n).</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">longestWithin</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> limit)</span> {   <span class="hljs-comment">// all numbers are positive</span>
+    <span class="hljs-type">int</span> <span class="hljs-variable">left</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, sum = <span class="hljs-number">0</span>, best = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">right</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; right &lt; a.length; right++) {
+        sum += a[right];                         <span class="hljs-comment">// grow the window</span>
+        <span class="hljs-keyword">while</span> (sum &gt; limit) sum -= a[left++];    <span class="hljs-comment">// shrink it until it is valid</span>
+        best = Math.max(best, right - left + <span class="hljs-number">1</span>);
+    }
+    <span class="hljs-keyword">return</span> best;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">longestWithin</span><span class="hljs-params">(a []<span class="hljs-type">int</span>, limit <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> { <span class="hljs-comment">// all numbers are positive</span>
+	left, sum, best := <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+	<span class="hljs-keyword">for</span> right, x := <span class="hljs-keyword">range</span> a {
+		sum += x <span class="hljs-comment">// grow the window</span>
+		<span class="hljs-keyword">for</span> sum &gt; limit { <span class="hljs-comment">// shrink it until it is valid</span>
+			sum -= a[left]
+			left++
+		}
+		best = <span class="hljs-built_in">max</span>(best, right-left+<span class="hljs-number">1</span>)
+	}
+	<span class="hljs-keyword">return</span> best
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_within</span>(<span class="hljs-params">a, limit</span>):              <span class="hljs-comment"># all numbers are positive</span>
+    left = total = best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(a):
+        total += x                         <span class="hljs-comment"># grow the window</span>
+        <span class="hljs-keyword">while</span> total &gt; limit:               <span class="hljs-comment"># shrink it until it is valid</span>
+            total -= a[left]
+            left += <span class="hljs-number">1</span>
+        best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> best</code></pre>
+</div><p><strong>It does not fit</strong> when the numbers can be negative, because a bigger window can then have a smaller sum. We use prefix sums for such problems. It also does not fit when the chosen items need not be next to each other.</p>
+</div><div><h2 id="5-fast-and-slow-pointers">5. Fast and slow pointers</h2>
+<p><strong>Fast and slow pointers</strong> are two pointers on the same list, where one moves one step and the other moves two steps.</p>
+<p>For example, a metro line is stored as a linked list, and we must find whether it goes round in a loop.</p>
+<p><strong>Signals.</strong> The problem has a linked list and asks about a cycle, the middle node or the place where a cycle starts. It also appears when a number is changed by the same rule again and again, and we must find whether the values repeat.</p>
+<p><strong>Why we need it.</strong> A hash set of visited nodes also works, but it takes O(n) memory. With two speeds, the fast pointer meets the slow one inside a loop, using O(1) memory. When there is no loop, the fast pointer reaches the end, and the slow one is then at the middle.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span> {
+    <span class="hljs-type">int</span> value;
+    Node next;
+    Node(<span class="hljs-type">int</span> value) { <span class="hljs-built_in">this</span>.value = value; }
+}
+
+<span class="hljs-keyword">static</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">hasCycle</span><span class="hljs-params">(Node head)</span> {
+    <span class="hljs-type">Node</span> <span class="hljs-variable">slow</span> <span class="hljs-operator">=</span> head, fast = head;
+    <span class="hljs-keyword">while</span> (fast != <span class="hljs-literal">null</span> &amp;&amp; fast.next != <span class="hljs-literal">null</span>) {
+        slow = slow.next;                        <span class="hljs-comment">// one step</span>
+        fast = fast.next.next;                   <span class="hljs-comment">// two steps</span>
+        <span class="hljs-keyword">if</span> (slow == fast) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-keyword">type</span> Node <span class="hljs-keyword">struct</span> {
+	Value <span class="hljs-type">int</span>
+	Next  *Node
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">hasCycle</span><span class="hljs-params">(head *Node)</span></span> <span class="hljs-type">bool</span> {
+	slow, fast := head, head
+	<span class="hljs-keyword">for</span> fast != <span class="hljs-literal">nil</span> &amp;&amp; fast.Next != <span class="hljs-literal">nil</span> {
+		slow = slow.Next      <span class="hljs-comment">// one step</span>
+		fast = fast.Next.Next <span class="hljs-comment">// two steps</span>
+		<span class="hljs-keyword">if</span> slow == fast {
+			<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>
+		}
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, value, <span class="hljs-built_in">next</span>=<span class="hljs-literal">None</span></span>):
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">value</span> = value
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">next</span> = <span class="hljs-built_in">next</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">has_cycle</span>(<span class="hljs-params">head</span>):
+    slow = fast = head
+    <span class="hljs-keyword">while</span> fast <span class="hljs-keyword">and</span> fast.<span class="hljs-property">next</span>:
+        slow = slow.<span class="hljs-property">next</span>                   <span class="hljs-comment"># one step</span>
+        fast = fast.<span class="hljs-property">next</span>.<span class="hljs-property">next</span>              <span class="hljs-comment"># two steps</span>
+        <span class="hljs-keyword">if</span> slow <span class="hljs-keyword">is</span> fast:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span></code></pre>
+</div><p><strong>It does not fit</strong> when we can jump to any position, as in an array. Simple positions are enough then.</p>
+</div><div><h2 id="6-linked-list-reversal">6. Linked list reversal</h2>
+<p><strong>Linked list reversal</strong> means changing each link so that it points to the previous node.</p>
+<p>For example, the stations of a train route are in a linked list from Delhi to Kanpur, and we need the list for the return journey.</p>
+<p><strong>Signals.</strong> The problem asks us to reverse a whole list or a part of it, reverse nodes in groups, or check whether a list reads the same from both ends without extra memory.</p>
+<p><strong>Why we need it.</strong> Copying the values into an array takes extra memory. Changing the links takes one pass and O(1) memory. We save the next node before we change a link, or we lose the rest of the list.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">Node</span> <span class="hljs-title function_">reverse</span><span class="hljs-params">(Node head)</span> {
+    <span class="hljs-type">Node</span> <span class="hljs-variable">previous</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;
+    <span class="hljs-keyword">while</span> (head != <span class="hljs-literal">null</span>) {
+        <span class="hljs-type">Node</span> <span class="hljs-variable">next</span> <span class="hljs-operator">=</span> head.next;                   <span class="hljs-comment">// save the rest first</span>
+        head.next = previous;                    <span class="hljs-comment">// turn the link around</span>
+        previous = head;
+        head = next;
+    }
+    <span class="hljs-keyword">return</span> previous;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">reverse</span><span class="hljs-params">(head *Node)</span></span> *Node {
+	<span class="hljs-keyword">var</span> previous *Node
+	<span class="hljs-keyword">for</span> head != <span class="hljs-literal">nil</span> {
+		next := head.Next    <span class="hljs-comment">// save the rest first</span>
+		head.Next = previous <span class="hljs-comment">// turn the link around</span>
+		previous = head
+		head = next
+	}
+	<span class="hljs-keyword">return</span> previous
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">reverse</span>(<span class="hljs-params">head</span>):
+    previous = <span class="hljs-literal">None</span>
+    <span class="hljs-keyword">while</span> head:
+        rest = head.<span class="hljs-property">next</span>                   <span class="hljs-comment"># save the rest first</span>
+        head.<span class="hljs-property">next</span> = previous               <span class="hljs-comment"># turn the link around</span>
+        previous = head
+        head = rest
+    <span class="hljs-keyword">return</span> previous</code></pre>
+</div><p><strong>It does not fit</strong> when we are not allowed to change the list. In that case, we use a stack.</p>
+</div><div><h2 id="7-stack">7. Stack</h2>
+<p>A <strong>stack</strong> is a list where the item added last is removed first.</p>
+<p>For example, we must check that the brackets in <code>{[()]}</code> are closed in the correct order.</p>
+<p><strong>Signals.</strong> The problem has nested things, such as brackets, folders or expressions. It also appears with &quot;undo&quot;, &quot;back&quot; and &quot;the most recent one first&quot;.</p>
+<p><strong>Why we need it.</strong> The last bracket that we open must be the first one that we close. A stack keeps the open ones in exactly this order, so one pass is enough.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">isBalanced</span><span class="hljs-params">(String s)</span> {
+    <span class="hljs-type">Deque</span>&lt;Character&gt; <span class="hljs-variable">open</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;();
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">char</span> c : s.toCharArray()) {
+        <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;(&#x27;</span>) open.push(<span class="hljs-string">&#x27;)&#x27;</span>);            <span class="hljs-comment">// the closer we expect</span>
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;[&#x27;</span>) open.push(<span class="hljs-string">&#x27;]&#x27;</span>);
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;{&#x27;</span>) open.push(<span class="hljs-string">&#x27;}&#x27;</span>);
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (open.isEmpty() || open.pop() != c) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+    <span class="hljs-keyword">return</span> open.isEmpty();
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">isBalanced</span><span class="hljs-params">(s <span class="hljs-type">string</span>)</span></span> <span class="hljs-type">bool</span> {
+	closer := <span class="hljs-keyword">map</span>[<span class="hljs-type">rune</span>]<span class="hljs-type">rune</span>{<span class="hljs-string">&#x27;(&#x27;</span>: <span class="hljs-string">&#x27;)&#x27;</span>, <span class="hljs-string">&#x27;[&#x27;</span>: <span class="hljs-string">&#x27;]&#x27;</span>, <span class="hljs-string">&#x27;{&#x27;</span>: <span class="hljs-string">&#x27;}&#x27;</span>}
+	open := []<span class="hljs-type">rune</span>{} <span class="hljs-comment">// the closers we expect</span>
+	<span class="hljs-keyword">for</span> _, c := <span class="hljs-keyword">range</span> s {
+		<span class="hljs-keyword">if</span> want, ok := closer[c]; ok {
+			open = <span class="hljs-built_in">append</span>(open, want)
+		} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(open) == <span class="hljs-number">0</span> || open[<span class="hljs-built_in">len</span>(open)<span class="hljs-number">-1</span>] != c {
+			<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>
+		} <span class="hljs-keyword">else</span> {
+			open = open[:<span class="hljs-built_in">len</span>(open)<span class="hljs-number">-1</span>]
+		}
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(open) == <span class="hljs-number">0</span>
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">is_balanced</span>(<span class="hljs-params">s</span>):
+    closer = {<span class="hljs-string">&quot;(&quot;</span>: <span class="hljs-string">&quot;)&quot;</span>, <span class="hljs-string">&quot;[&quot;</span>: <span class="hljs-string">&quot;]&quot;</span>, <span class="hljs-string">&quot;{&quot;</span>: <span class="hljs-string">&quot;}&quot;</span>}
+    expected = []                          <span class="hljs-comment"># the closers we expect</span>
+    <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:
+        <span class="hljs-keyword">if</span> c <span class="hljs-keyword">in</span> closer:
+            expected.<span class="hljs-title function_ invoke__">append</span>(closer[c])
+        <span class="hljs-keyword">elif</span> <span class="hljs-keyword">not</span> expected <span class="hljs-keyword">or</span> expected.<span class="hljs-title function_ invoke__">pop</span>() != c:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">not</span> expected</code></pre>
+</div><p><strong>It does not fit</strong> when items are handled in the order in which they arrive. That needs a queue.</p>
+</div><div><h2 id="8-monotonic-stack">8. Monotonic stack</h2>
+<p>A <strong>monotonic stack</strong> is a stack whose values always stay in increasing or decreasing order.</p>
+<p>For example, the temperatures in Delhi are <code>41, 39, 40, 43, 38</code>. For each day, we must find the next temperature that is higher. The answers are <code>43, 40, 43</code>, and none for the last two days.</p>
+<p><strong>Signals.</strong> For each item, the problem asks for the next or previous item that is greater or smaller. Words such as &quot;how long until&quot; or &quot;how far can we see&quot; also point to it.</p>
+<p><strong>Why we need it.</strong> Looking forward from every day takes O(n²). The stack keeps only the days that still have no answer. When a warmer day arrives, it answers them and removes them. Each day is added and removed once, so the time is O(n).</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">nextWarmer</span><span class="hljs-params">(<span class="hljs-type">int</span>[] temps)</span> {
+    <span class="hljs-type">int</span>[] <span class="hljs-variable">answer</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[temps.length];
+    Arrays.fill(answer, -<span class="hljs-number">1</span>);
+    <span class="hljs-type">Deque</span>&lt;Integer&gt; <span class="hljs-variable">waiting</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;(); <span class="hljs-comment">// days with no answer yet</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; temps.length; i++) {
+        <span class="hljs-keyword">while</span> (!waiting.isEmpty() &amp;&amp; temps[waiting.peek()] &lt; temps[i]) {
+            answer[waiting.pop()] = temps[i];
+        }
+        waiting.push(i);
+    }
+    <span class="hljs-keyword">return</span> answer;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">nextWarmer</span><span class="hljs-params">(temps []<span class="hljs-type">int</span>)</span></span> []<span class="hljs-type">int</span> {
+	answer := <span class="hljs-built_in">make</span>([]<span class="hljs-type">int</span>, <span class="hljs-built_in">len</span>(temps))
+	waiting := []<span class="hljs-type">int</span>{} <span class="hljs-comment">// days with no answer yet</span>
+	<span class="hljs-keyword">for</span> i, t := <span class="hljs-keyword">range</span> temps {
+		answer[i] = <span class="hljs-number">-1</span>
+		<span class="hljs-keyword">for</span> <span class="hljs-built_in">len</span>(waiting) &gt; <span class="hljs-number">0</span> &amp;&amp; temps[waiting[<span class="hljs-built_in">len</span>(waiting)<span class="hljs-number">-1</span>]] &lt; t {
+			answer[waiting[<span class="hljs-built_in">len</span>(waiting)<span class="hljs-number">-1</span>]] = t
+			waiting = waiting[:<span class="hljs-built_in">len</span>(waiting)<span class="hljs-number">-1</span>]
+		}
+		waiting = <span class="hljs-built_in">append</span>(waiting, i)
+	}
+	<span class="hljs-keyword">return</span> answer
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">next_warmer</span>(<span class="hljs-params">temps</span>):
+    answer = [-<span class="hljs-number">1</span>] * <span class="hljs-built_in">len</span>(temps)
+    waiting = []                           <span class="hljs-comment"># days with no answer yet</span>
+    <span class="hljs-keyword">for</span> i, t <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(temps):
+        <span class="hljs-keyword">while</span> waiting <span class="hljs-keyword">and</span> temps[waiting[-<span class="hljs-number">1</span>]] &lt; t:
+            answer[waiting.<span class="hljs-title function_ invoke__">pop</span>()] = t
+        waiting.<span class="hljs-title function_ invoke__">append</span>(i)
+    <span class="hljs-keyword">return</span> answer</code></pre>
+</div><p><strong>It does not fit</strong> when we need the largest value in a whole range, rather than the nearest greater value.</p>
+</div><div><h2 id="9-binary-search">9. Binary search</h2>
+<p><strong>Binary search</strong> finds an answer by removing half of the possible values at each step.</p>
+<p>For example, order times are sorted, and we must find the first order at or after a given time.</p>
+<p><strong>Signals.</strong> The data is sorted, or the problem asks for O(log n). The words &quot;first&quot;, &quot;last&quot; or &quot;position to insert&quot; often appear.</p>
+<p><strong>Why we need it.</strong> Checking one by one takes O(n). Binary search takes O(log n), so about 20 steps are enough for 10,00,000 values.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">firstAtLeast</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> target)</span> {   <span class="hljs-comment">// a is sorted</span>
+    <span class="hljs-type">int</span> <span class="hljs-variable">low</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, high = a.length;
+    <span class="hljs-keyword">while</span> (low &lt; high) {
+        <span class="hljs-type">int</span> <span class="hljs-variable">mid</span> <span class="hljs-operator">=</span> low + (high - low) / <span class="hljs-number">2</span>;
+        <span class="hljs-keyword">if</span> (a[mid] &lt; target) low = mid + <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">else</span> high = mid;
+    }
+    <span class="hljs-keyword">return</span> low;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">firstAtLeast</span><span class="hljs-params">(a []<span class="hljs-type">int</span>, target <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> { <span class="hljs-comment">// a is sorted</span>
+	low, high := <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a)
+	<span class="hljs-keyword">for</span> low &lt; high {
+		mid := low + (high-low)/<span class="hljs-number">2</span>
+		<span class="hljs-keyword">if</span> a[mid] &lt; target {
+			low = mid + <span class="hljs-number">1</span>
+		} <span class="hljs-keyword">else</span> {
+			high = mid
+		}
+	}
+	<span class="hljs-keyword">return</span> low
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">first_at_least</span>(<span class="hljs-params">a, target</span>):             <span class="hljs-comment"># a is sorted</span>
+    low, high = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a)
+    <span class="hljs-keyword">while</span> low &lt; high:
+        mid = (low + high) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> a[mid] &lt; target:
+            low = mid + <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:
+            high = mid
+    <span class="hljs-keyword">return</span> low</code></pre>
+</div><p><strong>Binary search can also work on the answer.</strong> Suppose a truck must carry parcels in their given order within 5 days, and we need its smallest capacity. If one capacity works, every bigger capacity also works. So we search between the smallest and largest possible capacity.</p>
+<p>The signals are &quot;the smallest value that works&quot; and &quot;make the largest part as small as possible&quot;.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">smallestTruck</span><span class="hljs-params">(<span class="hljs-type">int</span>[] parcels, <span class="hljs-type">int</span> days)</span> {
+    <span class="hljs-type">int</span> <span class="hljs-variable">low</span> <span class="hljs-operator">=</span> Arrays.stream(parcels).max().orElse(<span class="hljs-number">0</span>);  <span class="hljs-comment">// heaviest parcel</span>
+    <span class="hljs-type">int</span> <span class="hljs-variable">high</span> <span class="hljs-operator">=</span> Arrays.stream(parcels).sum();     <span class="hljs-comment">// everything in one day</span>
+    <span class="hljs-keyword">while</span> (low &lt; high) {
+        <span class="hljs-type">int</span> <span class="hljs-variable">capacity</span> <span class="hljs-operator">=</span> low + (high - low) / <span class="hljs-number">2</span>;
+        <span class="hljs-type">int</span> <span class="hljs-variable">used</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>, load = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : parcels) {
+            <span class="hljs-keyword">if</span> (load + p &gt; capacity) { used++; load = <span class="hljs-number">0</span>; }
+            load += p;
+        }
+        <span class="hljs-keyword">if</span> (used &lt;= days) high = capacity;       <span class="hljs-comment">// it works, try smaller</span>
+        <span class="hljs-keyword">else</span> low = capacity + <span class="hljs-number">1</span>;                 <span class="hljs-comment">// it fails, go bigger</span>
+    }
+    <span class="hljs-keyword">return</span> low;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">smallestTruck</span><span class="hljs-params">(parcels []<span class="hljs-type">int</span>, days <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> {
+	low, high := <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+	<span class="hljs-keyword">for</span> _, p := <span class="hljs-keyword">range</span> parcels {
+		low = <span class="hljs-built_in">max</span>(low, p) <span class="hljs-comment">// heaviest parcel</span>
+		high += p         <span class="hljs-comment">// everything in one day</span>
+	}
+	<span class="hljs-keyword">for</span> low &lt; high {
+		capacity := low + (high-low)/<span class="hljs-number">2</span>
+		used, load := <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+		<span class="hljs-keyword">for</span> _, p := <span class="hljs-keyword">range</span> parcels {
+			<span class="hljs-keyword">if</span> load+p &gt; capacity {
+				used, load = used+<span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+			}
+			load += p
+		}
+		<span class="hljs-keyword">if</span> used &lt;= days {
+			high = capacity <span class="hljs-comment">// it works, try smaller</span>
+		} <span class="hljs-keyword">else</span> {
+			low = capacity + <span class="hljs-number">1</span> <span class="hljs-comment">// it fails, go bigger</span>
+		}
+	}
+	<span class="hljs-keyword">return</span> low
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">smallest_truck</span>(<span class="hljs-params">parcels, days</span>):
+    low = <span class="hljs-built_in">max</span>(parcels)                     <span class="hljs-comment"># heaviest parcel</span>
+    high = <span class="hljs-built_in">sum</span>(parcels)                    <span class="hljs-comment"># everything in one day</span>
+    <span class="hljs-keyword">while</span> low &lt; high:
+        capacity = (low + high) // <span class="hljs-number">2</span>
+        used, load = <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> parcels:
+            <span class="hljs-keyword">if</span> load + p &gt; capacity:
+                used, load = used + <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+            load += p
+        <span class="hljs-keyword">if</span> used &lt;= days:
+            high = capacity                <span class="hljs-comment"># it works, try smaller</span>
+        <span class="hljs-keyword">else</span>:
+            low = capacity + <span class="hljs-number">1</span>             <span class="hljs-comment"># it fails, go bigger</span>
+    <span class="hljs-keyword">return</span> low</code></pre>
+</div><p><strong>It does not fit</strong> when the data is not sorted and there is no rule that changes from &quot;no&quot; to &quot;yes&quot; only once.</p>
+</div><div><h2 id="10-heap">10. Heap</h2>
+<p>A <strong>heap</strong> is a structure that always gives us the smallest item, or the largest item, quickly. In Java it is the <code>PriorityQueue</code>, in Go we use <code>container/heap</code>, and in Python we use <code>heapq</code>.</p>
+<p>For example, a game in Bengaluru has the scores <code>50, 90, 70, 60, 80</code>, and the second highest score is 80.</p>
+<p><strong>Signals.</strong> The problem asks for the top k, the k-th largest or the closest k items. It also appears when we merge many sorted lists, or keep taking the smallest item while new items arrive.</p>
+<p><strong>Why we need it.</strong> Sorting everything takes O(n log n), and we must sort again when data arrives. A heap of only k items takes O(n log k). For the k largest values, we keep the smallest of them at the top, so we can remove it easily.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">kthLargest</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> k)</span> {
+    <span class="hljs-type">PriorityQueue</span>&lt;Integer&gt; <span class="hljs-variable">largest</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">PriorityQueue</span>&lt;&gt;();  <span class="hljs-comment">// smallest on top</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : a) {
+        largest.add(x);
+        <span class="hljs-keyword">if</span> (largest.size() &gt; k) largest.poll();  <span class="hljs-comment">// keep only k values</span>
+    }
+    <span class="hljs-keyword">return</span> largest.peek();
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-keyword">import</span> (
+	<span class="hljs-string">&quot;container/heap&quot;</span>
+	<span class="hljs-string">&quot;sort&quot;</span>
+)
+
+<span class="hljs-keyword">type</span> minHeap <span class="hljs-keyword">struct</span>{ sort.IntSlice }
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(h *minHeap)</span> <span class="hljs-title">Push</span><span class="hljs-params">(x <span class="hljs-type">any</span>)</span></span> { h.IntSlice = <span class="hljs-built_in">append</span>(h.IntSlice, x.(<span class="hljs-type">int</span>)) }
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(h *minHeap)</span> <span class="hljs-title">Pop</span><span class="hljs-params">()</span></span> <span class="hljs-type">any</span> {
+	last := h.IntSlice[<span class="hljs-built_in">len</span>(h.IntSlice)<span class="hljs-number">-1</span>]
+	h.IntSlice = h.IntSlice[:<span class="hljs-built_in">len</span>(h.IntSlice)<span class="hljs-number">-1</span>]
+	<span class="hljs-keyword">return</span> last
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">kthLargest</span><span class="hljs-params">(a []<span class="hljs-type">int</span>, k <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> {
+	largest := &amp;minHeap{} <span class="hljs-comment">// smallest on top</span>
+	<span class="hljs-keyword">for</span> _, x := <span class="hljs-keyword">range</span> a {
+		heap.Push(largest, x)
+		<span class="hljs-keyword">if</span> largest.Len() &gt; k {
+			heap.Pop(largest) <span class="hljs-comment">// keep only k values</span>
+		}
+	}
+	<span class="hljs-keyword">return</span> largest.IntSlice[<span class="hljs-number">0</span>]
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">import</span> heapq
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">kth_largest</span>(<span class="hljs-params">a, k</span>):
+    largest = []                           <span class="hljs-comment"># smallest on top</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
+        heapq.<span class="hljs-title function_ invoke__">heappush</span>(largest, x)
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(largest) &gt; k:
+            heapq.<span class="hljs-title function_ invoke__">heappop</span>(largest)         <span class="hljs-comment"># keep only k values</span>
+    <span class="hljs-keyword">return</span> largest[<span class="hljs-number">0</span>]</code></pre>
+</div><p>A shortest path where the steps have different costs also uses a heap. This method is called Dijkstra&#39;s algorithm.</p>
+<p><strong>It does not fit</strong> when we need only the single largest value once. A simple loop is enough.</p>
+</div><div><h2 id="11-intervals">11. Intervals</h2>
+<p>An <strong>interval</strong> is a range with a start and an end, and this pattern handles many of them together.</p>
+<p>For example, a meeting room has bookings from 9 to 11, 13 to 14 and 10 to 12, and we must join the ones that overlap. The result is 9 to 12 and 13 to 14.</p>
+<p><strong>Signals.</strong> The input is a list of pairs, such as meetings, bookings or time slots. The problem asks us to merge them, insert one, find overlaps or find free time.</p>
+<p><strong>Why we need it.</strong> After sorting by start time, an interval can overlap only with the joined interval just before it. So one pass after sorting is enough, and the time is O(n log n).</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span>[][] <span class="hljs-title function_">mergeMeetings</span><span class="hljs-params">(<span class="hljs-type">int</span>[][] meetings)</span> {
+    Arrays.sort(meetings, Comparator.comparingInt(m -&gt; m[<span class="hljs-number">0</span>]));  <span class="hljs-comment">// sort by start</span>
+    <span class="hljs-type">List</span>&lt;<span class="hljs-type">int</span>[]&gt; <span class="hljs-variable">merged</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span>[] m : meetings) {
+        <span class="hljs-type">int</span>[] <span class="hljs-variable">last</span> <span class="hljs-operator">=</span> merged.isEmpty() ? <span class="hljs-literal">null</span> : merged.get(merged.size() - <span class="hljs-number">1</span>);
+        <span class="hljs-keyword">if</span> (last != <span class="hljs-literal">null</span> &amp;&amp; m[<span class="hljs-number">0</span>] &lt;= last[<span class="hljs-number">1</span>]) last[<span class="hljs-number">1</span>] = Math.max(last[<span class="hljs-number">1</span>], m[<span class="hljs-number">1</span>]);
+        <span class="hljs-keyword">else</span> merged.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {m[<span class="hljs-number">0</span>], m[<span class="hljs-number">1</span>]});
+    }
+    <span class="hljs-keyword">return</span> merged.toArray(<span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[<span class="hljs-number">0</span>][]);
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;slices&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">mergeMeetings</span><span class="hljs-params">(meetings [][]<span class="hljs-type">int</span>)</span></span> [][]<span class="hljs-type">int</span> {
+	slices.SortFunc(meetings, <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(a, b []<span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> { <span class="hljs-keyword">return</span> a[<span class="hljs-number">0</span>] - b[<span class="hljs-number">0</span>] }) <span class="hljs-comment">// by start</span>
+	merged := [][]<span class="hljs-type">int</span>{}
+	<span class="hljs-keyword">for</span> _, m := <span class="hljs-keyword">range</span> meetings {
+		n := <span class="hljs-built_in">len</span>(merged)
+		<span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">0</span> &amp;&amp; m[<span class="hljs-number">0</span>] &lt;= merged[n<span class="hljs-number">-1</span>][<span class="hljs-number">1</span>] {
+			merged[n<span class="hljs-number">-1</span>][<span class="hljs-number">1</span>] = <span class="hljs-built_in">max</span>(merged[n<span class="hljs-number">-1</span>][<span class="hljs-number">1</span>], m[<span class="hljs-number">1</span>])
+		} <span class="hljs-keyword">else</span> {
+			merged = <span class="hljs-built_in">append</span>(merged, []<span class="hljs-type">int</span>{m[<span class="hljs-number">0</span>], m[<span class="hljs-number">1</span>]})
+		}
+	}
+	<span class="hljs-keyword">return</span> merged
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_meetings</span>(<span class="hljs-params">meetings</span>):
+    merged = []
+    <span class="hljs-keyword">for</span> start, end <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(meetings):    <span class="hljs-comment"># by start</span>
+        <span class="hljs-keyword">if</span> merged <span class="hljs-keyword">and</span> start &lt;= merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]:
+            merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>] = <span class="hljs-built_in">max</span>(merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>], end)
+        <span class="hljs-keyword">else</span>:
+            merged.<span class="hljs-title function_ invoke__">append</span>([start, end])
+    <span class="hljs-keyword">return</span> merged</code></pre>
+</div><p>To find how many rooms we need, we also keep a heap of the end times of the running meetings.</p>
+<p><strong>It does not fit</strong> when the positions are single points with no start and end.</p>
+</div><div><h2 id="12-breadth-first-search">12. Breadth-first search</h2>
+<p><strong>BFS (Breadth-First Search)</strong> visits all places one step away, then all places two steps away, and so on.</p>
+<p>For example, in a metro map, we must find the fewest stops from one station to another.</p>
+<p><strong>Signals.</strong> The problem asks for the fewest steps or moves, the nearest item, or a tree level by level. Something that spreads to its neighbours every minute also points to BFS.</p>
+<p><strong>Why we need it.</strong> BFS reaches places in order of distance. So the first time we reach the target, we have the fewest steps. We mark each place as visited, so we handle each station and link only once.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">fewestStops</span><span class="hljs-params">(Map&lt;String, List&lt;String&gt;&gt; metro, String from, String to)</span> {
+    <span class="hljs-type">Queue</span>&lt;String&gt; <span class="hljs-variable">queue</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;(List.of(from));
+    <span class="hljs-type">Set</span>&lt;String&gt; <span class="hljs-variable">visited</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashSet</span>&lt;&gt;(List.of(from));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">stops</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; !queue.isEmpty(); stops++) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">n</span> <span class="hljs-operator">=</span> queue.size(); n &gt; <span class="hljs-number">0</span>; n--) { <span class="hljs-comment">// one level at a time</span>
+            <span class="hljs-type">String</span> <span class="hljs-variable">station</span> <span class="hljs-operator">=</span> queue.poll();
+            <span class="hljs-keyword">if</span> (station.equals(to)) <span class="hljs-keyword">return</span> stops;
+            <span class="hljs-keyword">for</span> (String next : metro.getOrDefault(station, List.of())) {
+                <span class="hljs-keyword">if</span> (visited.add(next)) queue.add(next);
+            }
+        }
+    }
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">fewestStops</span><span class="hljs-params">(metro <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>][]<span class="hljs-type">string</span>, from, to <span class="hljs-type">string</span>)</span></span> <span class="hljs-type">int</span> {
+	queue := []<span class="hljs-type">string</span>{from}
+	visited := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-type">bool</span>{from: <span class="hljs-literal">true</span>}
+	<span class="hljs-keyword">for</span> stops := <span class="hljs-number">0</span>; <span class="hljs-built_in">len</span>(queue) &gt; <span class="hljs-number">0</span>; stops++ {
+		<span class="hljs-keyword">for</span> n := <span class="hljs-built_in">len</span>(queue); n &gt; <span class="hljs-number">0</span>; n-- { <span class="hljs-comment">// one level at a time</span>
+			station := queue[<span class="hljs-number">0</span>]
+			queue = queue[<span class="hljs-number">1</span>:]
+			<span class="hljs-keyword">if</span> station == to {
+				<span class="hljs-keyword">return</span> stops
+			}
+			<span class="hljs-keyword">for</span> _, next := <span class="hljs-keyword">range</span> metro[station] {
+				<span class="hljs-keyword">if</span> !visited[next] {
+					visited[next] = <span class="hljs-literal">true</span>
+					queue = <span class="hljs-built_in">append</span>(queue, next)
+				}
+			}
+		}
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fewest_stops</span>(<span class="hljs-params">metro, start, target</span>):
+    queue = deque([start])
+    visited = {start}
+    stops = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> queue:
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(queue)):        <span class="hljs-comment"># one level at a time</span>
+            station = queue.<span class="hljs-title function_ invoke__">popleft</span>()
+            <span class="hljs-keyword">if</span> station == target:
+                <span class="hljs-keyword">return</span> stops
+            <span class="hljs-keyword">for</span> nxt <span class="hljs-keyword">in</span> metro.<span class="hljs-title function_ invoke__">get</span>(station, []):
+                <span class="hljs-keyword">if</span> nxt <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> visited:
+                    visited.<span class="hljs-title function_ invoke__">add</span>(nxt)
+                    queue.<span class="hljs-title function_ invoke__">append</span>(nxt)
+        stops += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span></code></pre>
+</div><p><strong>It does not fit</strong> when the steps have different costs, such as different travel times. We use a heap then.</p>
+</div><div><h2 id="13-depth-first-search">13. Depth-first search</h2>
+<p><strong>DFS (Depth-First Search)</strong> follows one path as far as it can, then comes back and tries the next path.</p>
+<p>For example, a grid shows land as <code>1</code> and water as <code>0</code>, and we must count the islands.</p>
+<p><strong>Signals.</strong> The problem asks about connected areas, whether a path exists, all paths, or the height, depth or path sum of a tree.</p>
+<p><strong>Why we need it.</strong> One DFS from any land cell visits its whole island. So the number of times we start a new DFS is the number of islands.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">countIslands</span><span class="hljs-params">(<span class="hljs-type">char</span>[][] grid)</span> {
+    <span class="hljs-type">int</span> <span class="hljs-variable">islands</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">r</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; r &lt; grid.length; r++) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">c</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; c &lt; grid[<span class="hljs-number">0</span>].length; c++) {
+            <span class="hljs-keyword">if</span> (grid[r][c] == <span class="hljs-string">&#x27;1&#x27;</span>) {
+                islands++;
+                sink(grid, r, c);
+            }
+        }
+    }
+    <span class="hljs-keyword">return</span> islands;
+}
+
+<span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">sink</span><span class="hljs-params">(<span class="hljs-type">char</span>[][] grid, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> c)</span> {
+    <span class="hljs-keyword">if</span> (r &lt; <span class="hljs-number">0</span> || c &lt; <span class="hljs-number">0</span> || r &gt;= grid.length || c &gt;= grid[<span class="hljs-number">0</span>].length) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">if</span> (grid[r][c] != <span class="hljs-string">&#x27;1&#x27;</span>) <span class="hljs-keyword">return</span>;
+    grid[r][c] = <span class="hljs-string">&#x27;0&#x27;</span>;                            <span class="hljs-comment">// mark as visited</span>
+    sink(grid, r + <span class="hljs-number">1</span>, c);
+    sink(grid, r - <span class="hljs-number">1</span>, c);
+    sink(grid, r, c + <span class="hljs-number">1</span>);
+    sink(grid, r, c - <span class="hljs-number">1</span>);
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">countIslands</span><span class="hljs-params">(grid [][]<span class="hljs-type">byte</span>)</span></span> <span class="hljs-type">int</span> {
+	islands := <span class="hljs-number">0</span>
+	<span class="hljs-keyword">for</span> r := <span class="hljs-keyword">range</span> grid {
+		<span class="hljs-keyword">for</span> c := <span class="hljs-keyword">range</span> grid[<span class="hljs-number">0</span>] {
+			<span class="hljs-keyword">if</span> grid[r][c] == <span class="hljs-string">&#x27;1&#x27;</span> {
+				islands++
+				sink(grid, r, c)
+			}
+		}
+	}
+	<span class="hljs-keyword">return</span> islands
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">sink</span><span class="hljs-params">(grid [][]<span class="hljs-type">byte</span>, r, c <span class="hljs-type">int</span>)</span></span> {
+	<span class="hljs-keyword">if</span> r &lt; <span class="hljs-number">0</span> || c &lt; <span class="hljs-number">0</span> || r &gt;= <span class="hljs-built_in">len</span>(grid) || c &gt;= <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>]) {
+		<span class="hljs-keyword">return</span>
+	}
+	<span class="hljs-keyword">if</span> grid[r][c] != <span class="hljs-string">&#x27;1&#x27;</span> {
+		<span class="hljs-keyword">return</span>
+	}
+	grid[r][c] = <span class="hljs-string">&#x27;0&#x27;</span> <span class="hljs-comment">// mark as visited</span>
+	sink(grid, r+<span class="hljs-number">1</span>, c)
+	sink(grid, r<span class="hljs-number">-1</span>, c)
+	sink(grid, r, c+<span class="hljs-number">1</span>)
+	sink(grid, r, c<span class="hljs-number">-1</span>)
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_islands</span>(<span class="hljs-params">grid</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">sink</span>(<span class="hljs-params">r, c</span>):
+        <span class="hljs-keyword">if</span> r &lt; <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> c &lt; <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> r &gt;= <span class="hljs-built_in">len</span>(grid) <span class="hljs-keyword">or</span> c &gt;= <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>]):
+            <span class="hljs-keyword">return</span>
+        <span class="hljs-keyword">if</span> grid[r][c] != <span class="hljs-string">&quot;1&quot;</span>:
+            <span class="hljs-keyword">return</span>
+        grid[r][c] = <span class="hljs-string">&quot;0&quot;</span>                   <span class="hljs-comment"># mark as visited</span>
+        sink(r + <span class="hljs-number">1</span>, c)
+        sink(r - <span class="hljs-number">1</span>, c)
+        sink(r, c + <span class="hljs-number">1</span>)
+        sink(r, c - <span class="hljs-number">1</span>)
+
+    islands = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(grid)):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])):
+            <span class="hljs-keyword">if</span> grid[r][c] == <span class="hljs-string">&quot;1&quot;</span>:
+                islands += <span class="hljs-number">1</span>
+                sink(r, c)
+    <span class="hljs-keyword">return</span> islands</code></pre>
+</div><p><strong>It does not fit</strong> when we need the fewest steps, because the first path that DFS finds can be long. On a very large grid, deep recursion can also overflow the call stack, so we use BFS or our own stack.</p>
+</div><div><h2 id="14-topological-sort">14. Topological sort</h2>
+<p>A <strong>topological sort</strong> puts tasks in an order where every task comes after the tasks that it needs.</p>
+<p>For example, in a college, course 0 must be done before course 1, and course 1 before course 2. So the order is 0, 1, 2.</p>
+<p><strong>Signals.</strong> The problem has tasks, courses, packages or build steps with &quot;before&quot;, &quot;after&quot; or &quot;depends on&quot;. It asks for a valid order, or whether all of them can be finished.</p>
+<p><strong>Why we need it.</strong> We start with the tasks that wait for nothing. When we finish one, the tasks that were waiting for it have one less to wait for. If some tasks never become ready, they depend on each other in a cycle.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">List</span>&lt;Integer&gt; <span class="hljs-title function_">courseOrder</span><span class="hljs-params">(<span class="hljs-type">int</span> courses, <span class="hljs-type">int</span>[][] before)</span> {  <span class="hljs-comment">// {a, b}: a first</span>
+    <span class="hljs-type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="hljs-variable">next</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; courses; i++) next.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;());
+    <span class="hljs-type">int</span>[] <span class="hljs-variable">waitingFor</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[courses];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span>[] rule : before) {
+        next.get(rule[<span class="hljs-number">0</span>]).add(rule[<span class="hljs-number">1</span>]);
+        waitingFor[rule[<span class="hljs-number">1</span>]]++;
+    }
+    <span class="hljs-type">Queue</span>&lt;Integer&gt; <span class="hljs-variable">ready</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;();
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; courses; i++) {
+        <span class="hljs-keyword">if</span> (waitingFor[i] == <span class="hljs-number">0</span>) ready.add(i);
+    }
+    <span class="hljs-type">List</span>&lt;Integer&gt; <span class="hljs-variable">order</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+    <span class="hljs-keyword">while</span> (!ready.isEmpty()) {
+        <span class="hljs-type">int</span> <span class="hljs-variable">course</span> <span class="hljs-operator">=</span> ready.poll();
+        order.add(course);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> later : next.get(course)) {
+            <span class="hljs-keyword">if</span> (--waitingFor[later] == <span class="hljs-number">0</span>) ready.add(later);
+        }
+    }
+    <span class="hljs-keyword">return</span> order.size() == courses ? order : List.of();  <span class="hljs-comment">// empty means a cycle</span>
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">courseOrder</span><span class="hljs-params">(courses <span class="hljs-type">int</span>, before [][]<span class="hljs-type">int</span>)</span></span> []<span class="hljs-type">int</span> { <span class="hljs-comment">// {a, b}: a first</span>
+	next := <span class="hljs-built_in">make</span>([][]<span class="hljs-type">int</span>, courses)
+	waitingFor := <span class="hljs-built_in">make</span>([]<span class="hljs-type">int</span>, courses)
+	<span class="hljs-keyword">for</span> _, rule := <span class="hljs-keyword">range</span> before {
+		next[rule[<span class="hljs-number">0</span>]] = <span class="hljs-built_in">append</span>(next[rule[<span class="hljs-number">0</span>]], rule[<span class="hljs-number">1</span>])
+		waitingFor[rule[<span class="hljs-number">1</span>]]++
+	}
+	order := []<span class="hljs-type">int</span>{} <span class="hljs-comment">// also used as the queue</span>
+	<span class="hljs-keyword">for</span> i := <span class="hljs-keyword">range</span> courses {
+		<span class="hljs-keyword">if</span> waitingFor[i] == <span class="hljs-number">0</span> {
+			order = <span class="hljs-built_in">append</span>(order, i)
+		}
+	}
+	<span class="hljs-keyword">for</span> i := <span class="hljs-number">0</span>; i &lt; <span class="hljs-built_in">len</span>(order); i++ {
+		<span class="hljs-keyword">for</span> _, later := <span class="hljs-keyword">range</span> next[order[i]] {
+			waitingFor[later]--
+			<span class="hljs-keyword">if</span> waitingFor[later] == <span class="hljs-number">0</span> {
+				order = <span class="hljs-built_in">append</span>(order, later)
+			}
+		}
+	}
+	<span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(order) &lt; courses {
+		<span class="hljs-keyword">return</span> []<span class="hljs-type">int</span>{} <span class="hljs-comment">// empty means a cycle</span>
+	}
+	<span class="hljs-keyword">return</span> order
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">course_order</span>(<span class="hljs-params">courses, before</span>):         <span class="hljs-comment"># [a, b]: a first</span>
+    later = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(courses)]
+    waiting_for = [<span class="hljs-number">0</span>] * courses
+    <span class="hljs-keyword">for</span> a, b <span class="hljs-keyword">in</span> before:
+        later[a].<span class="hljs-title function_ invoke__">append</span>(b)
+        waiting_for[b] += <span class="hljs-number">1</span>
+    order = [i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(courses) <span class="hljs-keyword">if</span> waiting_for[i] == <span class="hljs-number">0</span>]
+    <span class="hljs-keyword">for</span> course <span class="hljs-keyword">in</span> order:                   <span class="hljs-comment"># the list grows as we read it</span>
+        <span class="hljs-keyword">for</span> nxt <span class="hljs-keyword">in</span> later[course]:
+            waiting_for[nxt] -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> waiting_for[nxt] == <span class="hljs-number">0</span>:
+                order.<span class="hljs-title function_ invoke__">append</span>(nxt)
+    <span class="hljs-keyword">return</span> order <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(order) == courses <span class="hljs-keyword">else</span> []   <span class="hljs-comment"># empty means a cycle</span></code></pre>
+</div><p><strong>It does not fit</strong> when the links have no direction, such as friendships.</p>
+</div><div><h2 id="15-union-find">15. Union find</h2>
+<p><strong>Union find</strong> keeps track of groups, so we can join two groups and ask whether two items are in the same group.</p>
+<p>For example, five people have the friendships 0-1, 1-2 and 3-4, and there are 2 friend groups.</p>
+<p><strong>Signals.</strong> The problem asks for the number of connected groups, or whether two items are connected while new links keep arriving. It also finds the link that creates a cycle in a graph without directions.</p>
+<p><strong>Why we need it.</strong> A new DFS after every new link repeats the same work. Union find joins two groups almost in constant time.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">countGroups</span><span class="hljs-params">(<span class="hljs-type">int</span> people, <span class="hljs-type">int</span>[][] friendships)</span> {
+    <span class="hljs-type">int</span>[] <span class="hljs-variable">parent</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[people];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; people; i++) parent[i] = i;
+    <span class="hljs-type">int</span> <span class="hljs-variable">groups</span> <span class="hljs-operator">=</span> people;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span>[] f : friendships) {
+        <span class="hljs-type">int</span> <span class="hljs-variable">a</span> <span class="hljs-operator">=</span> find(parent, f[<span class="hljs-number">0</span>]), b = find(parent, f[<span class="hljs-number">1</span>]);
+        <span class="hljs-keyword">if</span> (a != b) {
+            parent[a] = b;                       <span class="hljs-comment">// join the two groups</span>
+            groups--;
+        }
+    }
+    <span class="hljs-keyword">return</span> groups;
+}
+
+<span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">find</span><span class="hljs-params">(<span class="hljs-type">int</span>[] parent, <span class="hljs-type">int</span> x)</span> {
+    <span class="hljs-keyword">while</span> (parent[x] != x) {
+        parent[x] = parent[parent[x]];           <span class="hljs-comment">// shorten the path</span>
+        x = parent[x];
+    }
+    <span class="hljs-keyword">return</span> x;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">countGroups</span><span class="hljs-params">(people <span class="hljs-type">int</span>, friendships [][]<span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> {
+	parent := <span class="hljs-built_in">make</span>([]<span class="hljs-type">int</span>, people)
+	<span class="hljs-keyword">for</span> i := <span class="hljs-keyword">range</span> parent {
+		parent[i] = i
+	}
+	groups := people
+	<span class="hljs-keyword">for</span> _, f := <span class="hljs-keyword">range</span> friendships {
+		a, b := find(parent, f[<span class="hljs-number">0</span>]), find(parent, f[<span class="hljs-number">1</span>])
+		<span class="hljs-keyword">if</span> a != b {
+			parent[a] = b <span class="hljs-comment">// join the two groups</span>
+			groups--
+		}
+	}
+	<span class="hljs-keyword">return</span> groups
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">find</span><span class="hljs-params">(parent []<span class="hljs-type">int</span>, x <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> {
+	<span class="hljs-keyword">for</span> parent[x] != x {
+		parent[x] = parent[parent[x]] <span class="hljs-comment">// shorten the path</span>
+		x = parent[x]
+	}
+	<span class="hljs-keyword">return</span> x
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_groups</span>(<span class="hljs-params">people, friendships</span>):
+    parent = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(people))
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">x</span>):
+        <span class="hljs-keyword">while</span> parent[x] != x:
+            parent[x] = parent[parent[x]]  <span class="hljs-comment"># shorten the path</span>
+            x = parent[x]
+        <span class="hljs-keyword">return</span> x
+
+    groups = people
+    <span class="hljs-keyword">for</span> a, b <span class="hljs-keyword">in</span> friendships:
+        root_a, root_b = find(a), find(b)
+        <span class="hljs-keyword">if</span> root_a != root_b:
+            parent[root_a] = root_b        <span class="hljs-comment"># join the two groups</span>
+            groups -= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> groups</code></pre>
+</div><p><strong>It does not fit</strong> when links are removed, or when we need the path itself.</p>
+</div><div><h2 id="16-trie">16. Trie</h2>
+<p>A <strong>trie</strong> is a tree of letters, where words with the same beginning share the same path.</p>
+<p>For example, we store <code>chennai</code>, <code>chandigarh</code> and <code>kanpur</code>, and 2 of these city names start with <code>ch</code>.</p>
+<p><strong>Signals.</strong> The problem has many words and asks about prefixes, search suggestions, or finding many words in a grid of letters.</p>
+<p><strong>Why we need it.</strong> Checking every word for every prefix is slow. In a trie, the time depends on the length of the prefix, and not on the number of words.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span> {
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">Map</span>&lt;Character, Trie&gt; <span class="hljs-variable">children</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+    <span class="hljs-keyword">private</span> <span class="hljs-type">int</span> words;                           <span class="hljs-comment">// words through here</span>
+
+    <span class="hljs-type">void</span> <span class="hljs-title function_">add</span><span class="hljs-params">(String word)</span> {
+        <span class="hljs-type">Trie</span> <span class="hljs-variable">node</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">char</span> c : word.toCharArray()) {
+            node = node.children.computeIfAbsent(c, key -&gt; <span class="hljs-keyword">new</span> <span class="hljs-title class_">Trie</span>());
+            node.words++;
+        }
+    }
+
+    <span class="hljs-type">int</span> <span class="hljs-title function_">countStartingWith</span><span class="hljs-params">(String prefix)</span> {
+        <span class="hljs-type">Trie</span> <span class="hljs-variable">node</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">char</span> c : prefix.toCharArray()) {
+            node = node.children.get(c);
+            <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        }
+        <span class="hljs-keyword">return</span> node.words;
+    }
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-keyword">type</span> Trie <span class="hljs-keyword">struct</span> {
+	children <span class="hljs-keyword">map</span>[<span class="hljs-type">rune</span>]*Trie
+	words    <span class="hljs-type">int</span> <span class="hljs-comment">// words through here</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(t *Trie)</span> <span class="hljs-title">Add</span><span class="hljs-params">(word <span class="hljs-type">string</span>)</span></span> {
+	node := t
+	<span class="hljs-keyword">for</span> _, c := <span class="hljs-keyword">range</span> word {
+		<span class="hljs-keyword">if</span> node.children == <span class="hljs-literal">nil</span> {
+			node.children = <span class="hljs-keyword">map</span>[<span class="hljs-type">rune</span>]*Trie{}
+		}
+		<span class="hljs-keyword">if</span> node.children[c] == <span class="hljs-literal">nil</span> {
+			node.children[c] = &amp;Trie{}
+		}
+		node = node.children[c]
+		node.words++
+	}
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(t *Trie)</span> <span class="hljs-title">CountStartingWith</span><span class="hljs-params">(prefix <span class="hljs-type">string</span>)</span></span> <span class="hljs-type">int</span> {
+	node := t
+	<span class="hljs-keyword">for</span> _, c := <span class="hljs-keyword">range</span> prefix {
+		node = node.children[c]
+		<span class="hljs-keyword">if</span> node == <span class="hljs-literal">nil</span> {
+			<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+		}
+	}
+	<span class="hljs-keyword">return</span> node.words
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">children</span> = {}
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">words</span> = <span class="hljs-number">0</span>                     <span class="hljs-comment"># words through here</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self, word</span>):
+        node = <span class="hljs-variable language_">self</span>
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> word:
+            node = node.<span class="hljs-property">children</span>.<span class="hljs-title function_ invoke__">setdefault</span>(c, Trie())
+            node.<span class="hljs-property">words</span> += <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">count_starting_with</span>(<span class="hljs-params">self, prefix</span>):
+        node = <span class="hljs-variable language_">self</span>
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> prefix:
+            node = node.<span class="hljs-property">children</span>.<span class="hljs-title function_ invoke__">get</span>(c)
+            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">return</span> node.<span class="hljs-property">words</span></code></pre>
+</div><p><strong>It does not fit</strong> when we only check whether a complete word exists. A hash set is simpler and uses less memory.</p>
+</div><div><h2 id="17-backtracking">17. Backtracking</h2>
+<p><strong>Backtracking</strong> builds an answer one choice at a time, and removes the last choice to try another one.</p>
+<p>For example, from the values <code>2, 3, 5, 7</code>, we must list every group that adds up to 10. The groups are <code>2, 3, 5</code> and <code>3, 7</code>.</p>
+<p><strong>Signals.</strong> The problem asks for all answers, such as every subset, combination or order. Puzzles such as Sudoku, or placing items so that no two attack each other, are also common. The input is small, often 20 items or fewer.</p>
+<p><strong>Why we need it.</strong> We cannot write a fixed number of loops when the number of choices changes. The method calls itself for the next choice and then undoes the current one. We stop early when a choice cannot lead to an answer.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="hljs-title function_">combinations</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> target)</span> {  <span class="hljs-comment">// positive numbers</span>
+    <span class="hljs-type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="hljs-variable">found</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+    choose(a, <span class="hljs-number">0</span>, target, <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(), found);
+    <span class="hljs-keyword">return</span> found;
+}
+
+<span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">choose</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> start, <span class="hljs-type">int</span> left, List&lt;Integer&gt; picked,
+                   List&lt;List&lt;Integer&gt;&gt; found)</span> {
+    <span class="hljs-keyword">if</span> (left == <span class="hljs-number">0</span>) { found.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(picked)); <span class="hljs-keyword">return</span>; }
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> start; i &lt; a.length; i++) {
+        <span class="hljs-keyword">if</span> (a[i] &gt; left) <span class="hljs-keyword">continue</span>;
+        picked.add(a[i]);                        <span class="hljs-comment">// choose</span>
+        choose(a, i + <span class="hljs-number">1</span>, left - a[i], picked, found);  <span class="hljs-comment">// explore</span>
+        picked.remove(picked.size() - <span class="hljs-number">1</span>);        <span class="hljs-comment">// undo</span>
+    }
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;slices&quot;</span>
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">combinations</span><span class="hljs-params">(a []<span class="hljs-type">int</span>, target <span class="hljs-type">int</span>)</span></span> [][]<span class="hljs-type">int</span> { <span class="hljs-comment">// positive numbers</span>
+	found := [][]<span class="hljs-type">int</span>{}
+	picked := []<span class="hljs-type">int</span>{}
+	<span class="hljs-keyword">var</span> choose <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(start, left <span class="hljs-type">int</span>)</span></span>
+	choose = <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(start, left <span class="hljs-type">int</span>)</span></span> {
+		<span class="hljs-keyword">if</span> left == <span class="hljs-number">0</span> {
+			found = <span class="hljs-built_in">append</span>(found, slices.Clone(picked))
+			<span class="hljs-keyword">return</span>
+		}
+		<span class="hljs-keyword">for</span> i := start; i &lt; <span class="hljs-built_in">len</span>(a); i++ {
+			<span class="hljs-keyword">if</span> a[i] &gt; left {
+				<span class="hljs-keyword">continue</span>
+			}
+			picked = <span class="hljs-built_in">append</span>(picked, a[i])   <span class="hljs-comment">// choose</span>
+			choose(i+<span class="hljs-number">1</span>, left-a[i])          <span class="hljs-comment">// explore</span>
+			picked = picked[:<span class="hljs-built_in">len</span>(picked)<span class="hljs-number">-1</span>] <span class="hljs-comment">// undo</span>
+		}
+	}
+	choose(<span class="hljs-number">0</span>, target)
+	<span class="hljs-keyword">return</span> found
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">combinations</span>(<span class="hljs-params">a, target</span>):               <span class="hljs-comment"># positive numbers</span>
+    found, picked = [], []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">choose</span>(<span class="hljs-params">start, left</span>):
+        <span class="hljs-keyword">if</span> left == <span class="hljs-number">0</span>:
+            found.<span class="hljs-title function_ invoke__">append</span>(picked.<span class="hljs-title function_ invoke__">copy</span>())
+            <span class="hljs-keyword">return</span>
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(start, <span class="hljs-built_in">len</span>(a)):
+            <span class="hljs-keyword">if</span> a[i] &gt; left:
+                <span class="hljs-keyword">continue</span>
+            picked.<span class="hljs-title function_ invoke__">append</span>(a[i])            <span class="hljs-comment"># choose</span>
+            choose(i + <span class="hljs-number">1</span>, left - a[i])     <span class="hljs-comment"># explore</span>
+            picked.<span class="hljs-title function_ invoke__">pop</span>()                   <span class="hljs-comment"># undo</span>
+
+    choose(<span class="hljs-number">0</span>, target)
+    <span class="hljs-keyword">return</span> found</code></pre>
+</div><p><strong>It does not fit</strong> when we need only the number of answers and the input is large. We use dynamic programming then.</p>
+</div><div><h2 id="18-greedy">18. Greedy</h2>
+<p>A <strong>greedy</strong> solution takes the best choice available now and never changes it.</p>
+<p>For example, in the list <code>2, 3, 1, 1, 4</code>, each number is the longest jump from that position, and we must check whether we can reach the end.</p>
+<p><strong>Signals.</strong> The problem asks for the most or fewest of something, and there is a clear best choice at each step, often after sorting. For example, to attend the most meetings, we always take the one that ends first.</p>
+<p><strong>Why we need it.</strong> It is usually the shortest and fastest solution. Here we only remember the furthest position that we can reach.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">canReachEnd</span><span class="hljs-params">(<span class="hljs-type">int</span>[] jumps)</span> {
+    <span class="hljs-type">int</span> <span class="hljs-variable">furthest</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; jumps.length; i++) {
+        <span class="hljs-keyword">if</span> (i &gt; furthest) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;          <span class="hljs-comment">// we cannot even get here</span>
+        furthest = Math.max(furthest, i + jumps[i]);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">canReachEnd</span><span class="hljs-params">(jumps []<span class="hljs-type">int</span>)</span></span> <span class="hljs-type">bool</span> {
+	furthest := <span class="hljs-number">0</span>
+	<span class="hljs-keyword">for</span> i, jump := <span class="hljs-keyword">range</span> jumps {
+		<span class="hljs-keyword">if</span> i &gt; furthest {
+			<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span> <span class="hljs-comment">// we cannot even get here</span>
+		}
+		furthest = <span class="hljs-built_in">max</span>(furthest, i+jump)
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">can_reach_end</span>(<span class="hljs-params">jumps</span>):
+    furthest = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i, jump <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(jumps):
+        <span class="hljs-keyword">if</span> i &gt; furthest:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>                   <span class="hljs-comment"># we cannot even get here</span>
+        furthest = <span class="hljs-built_in">max</span>(furthest, i + jump)
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre>
+</div><p><strong>It does not fit</strong> when a good choice now can block a better result later. Before we use it, we try a small example that could break it. With coins 1, 3 and 4, taking the largest coin first gives 4 + 1 + 1 for 6, but 3 + 3 is better.</p>
+</div><div><h2 id="19-dynamic-programming">19. Dynamic programming</h2>
+<p><strong>Dynamic programming</strong> solves a problem by solving smaller problems once and saving their answers.</p>
+<p>For example, we have coins of 1, 3 and 4, and we must make 6 with the fewest coins. The answer is 2 coins.</p>
+<p><strong>Signals.</strong> The problem asks for the number of ways, the smallest or largest result, or whether something is possible. Each choice changes what we can choose next, and the same smaller problem appears again and again.</p>
+<p><strong>Why we need it.</strong> Trying every choice solves the same amount many times. We save each result and use it again. We decide what one saved value means, how it uses smaller values, and where it starts. Here <code>best[sum]</code> is the fewest coins for that sum.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">fewestCoins</span><span class="hljs-params">(<span class="hljs-type">int</span>[] coins, <span class="hljs-type">int</span> amount)</span> {
+    <span class="hljs-type">int</span>[] <span class="hljs-variable">best</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[amount + <span class="hljs-number">1</span>];
+    Arrays.fill(best, amount + <span class="hljs-number">1</span>);               <span class="hljs-comment">// means &quot;not possible&quot;</span>
+    best[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">sum</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>; sum &lt;= amount; sum++) {
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> coin : coins) {
+            <span class="hljs-keyword">if</span> (coin &lt;= sum) best[sum] = Math.min(best[sum], best[sum - coin] + <span class="hljs-number">1</span>);
+        }
+    }
+    <span class="hljs-keyword">return</span> best[amount] &gt; amount ? -<span class="hljs-number">1</span> : best[amount];
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">fewestCoins</span><span class="hljs-params">(coins []<span class="hljs-type">int</span>, amount <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> {
+	best := <span class="hljs-built_in">make</span>([]<span class="hljs-type">int</span>, amount+<span class="hljs-number">1</span>)
+	<span class="hljs-keyword">for</span> sum := <span class="hljs-number">1</span>; sum &lt;= amount; sum++ {
+		best[sum] = amount + <span class="hljs-number">1</span> <span class="hljs-comment">// means &quot;not possible&quot;</span>
+		<span class="hljs-keyword">for</span> _, coin := <span class="hljs-keyword">range</span> coins {
+			<span class="hljs-keyword">if</span> coin &lt;= sum {
+				best[sum] = <span class="hljs-built_in">min</span>(best[sum], best[sum-coin]+<span class="hljs-number">1</span>)
+			}
+		}
+	}
+	<span class="hljs-keyword">if</span> best[amount] &gt; amount {
+		<span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>
+	}
+	<span class="hljs-keyword">return</span> best[amount]
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">fewest_coins</span>(<span class="hljs-params">coins, amount</span>):
+    best = [<span class="hljs-number">0</span>] + [amount + <span class="hljs-number">1</span>] * amount     <span class="hljs-comment"># amount + 1 means &quot;not possible&quot;</span>
+    <span class="hljs-keyword">for</span> total <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, amount + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> coin <span class="hljs-keyword">in</span> coins:
+            <span class="hljs-keyword">if</span> coin &lt;= total:
+                best[total] = <span class="hljs-built_in">min</span>(best[total], best[total - coin] + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span> <span class="hljs-keyword">if</span> best[amount] &gt; amount <span class="hljs-keyword">else</span> best[amount]</code></pre>
+</div><p><strong>It does not fit</strong> when the smaller problems never repeat, or when we must list every answer.</p>
+</div><div><h2 id="20-bit-manipulation">20. Bit manipulation</h2>
+<p><strong>Bit manipulation</strong> means working directly with the bits of a number.</p>
+<p>For example, in <code>4, 7, 9, 4, 9</code>, every number appears twice except one, and we must find it.</p>
+<p><strong>Signals.</strong> The problem says that numbers appear twice except one or two, talks about powers of two or set bits, or asks for no extra memory. A small set of on and off choices can also be stored in one number.</p>
+<p><strong>Why we need it.</strong> A hash map also works, but it takes extra memory. XOR (Exclusive OR) of two equal numbers is 0, so all pairs cancel out.</p>
+<div class="code">
+<div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">onlyOnce</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a)</span> {                   <span class="hljs-comment">// others appear twice</span>
+    <span class="hljs-type">int</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : a) result ^= x;                 <span class="hljs-comment">// equal numbers cancel out</span>
+    <span class="hljs-keyword">return</span> result;
+}</code></pre>
+<pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">onlyOnce</span><span class="hljs-params">(a []<span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> { <span class="hljs-comment">// others appear twice</span>
+	result := <span class="hljs-number">0</span>
+	<span class="hljs-keyword">for</span> _, x := <span class="hljs-keyword">range</span> a {
+		result ^= x <span class="hljs-comment">// equal numbers cancel out</span>
+	}
+	<span class="hljs-keyword">return</span> result
+}</code></pre>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">only_once</span>(<span class="hljs-params">a</span>):                          <span class="hljs-comment"># others appear twice</span>
+    result = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
+        result ^= x                        <span class="hljs-comment"># equal numbers cancel out</span>
+    <span class="hljs-keyword">return</span> result</code></pre>
+</div><p><strong>It does not fit</strong> when numbers can appear any number of times. We count them with a hash map.</p>
+</div><h2 id="problems-that-look-the-same">Problems that look the same</h2>
+<p>A small change in the problem can change the pattern. These pairs are worth checking in an interview.</p>
+<table>
+<thead>
+<tr>
+<th>First problem</th>
+<th>Changed problem</th>
+<th>Why the pattern changes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pair with a given sum, sorted array: <strong>two pointers</strong></td>
+<td>Unsorted, return positions: <strong>hash map</strong></td>
+<td>Sorting loses the positions</td>
+</tr>
+<tr>
+<td>Longest part with a sum limit, positive numbers: <strong>sliding window</strong></td>
+<td>Count parts with sum k, negative numbers too: <strong>prefix sum</strong></td>
+<td>A bigger window can have a smaller sum</td>
+</tr>
+<tr>
+<td>Fewest moves, every move costs the same: <strong>BFS</strong></td>
+<td>Moves have different costs: <strong>heap</strong></td>
+<td>More moves can cost less</td>
+</tr>
+<tr>
+<td>Fewest notes of ₹500, ₹200, ₹100: <strong>greedy</strong></td>
+<td>Coins of 1, 3 and 4: <strong>dynamic programming</strong></td>
+<td>The largest coin first can be wrong</td>
+</tr>
+<tr>
+<td>Count the ways: <strong>dynamic programming</strong></td>
+<td>List every way: <strong>backtracking</strong></td>
+<td>We need the answers, not only a number</td>
+</tr>
+<tr>
+<td>One connection question on a fixed graph: <strong>DFS or BFS</strong></td>
+<td>Questions while links are added: <strong>union find</strong></td>
+<td>We should not search again each time</td>
+</tr>
+<tr>
+<td>Join overlapping meetings: <strong>intervals</strong></td>
+<td>Count the rooms needed: <strong>intervals with a heap</strong></td>
+<td>We must know which meeting ends next</td>
+</tr>
+</tbody></table>
+<div></div><h2 id="practice-name-the-pattern">Practice: name the pattern</h2>
+<div><p>For each problem, we name the pattern and the words that pointed to it. We do not write code. The answers are after the questions.</p>
+<ol>
+<li>A printer works on only one job in each hour, even if that job finishes early. We must find the fewest pages per hour that finishes all jobs in 8 hours.</li>
+<li>A text editor must undo actions, starting with the latest one.</li>
+<li>A search box suggests city names as we type the first letters. New names are added often.</li>
+<li>We have 30 exam seats and many seat ranges booked by schools. We must join the ranges that overlap.</li>
+<li>A log is sorted by time. We must find the first entry at or after 10:00.</li>
+<li>For each building in a row, we must find the first shorter building on its right.</li>
+<li>A hotel has check-in and check-out days for one room. We must check whether any two bookings overlap.</li>
+<li>A food delivery app has 2 lakh order ids. For each new complaint, we must check whether its order id exists.</li>
+<li>Software packages need other packages. We must give an order to install them.</li>
+<li>Scores keep arriving in a game. At any time, we must show the top 10.</li>
+<li>Web pages redirect to other pages. We must check whether a chain of redirects loops, without extra memory.</li>
+<li>We have 10 sorted lists of payments and need one sorted list.</li>
+<li>We must find the shortest part of a log line that contains all of the given letters.</li>
+<li>Network cables are added one at a time. After each one, we must say whether two computers are connected.</li>
+<li>In a crate of mangoes, a rotten mango spoils its neighbours each day. We must find the days until all are spoiled.</li>
+<li>In a grid, we move only right or down, and each cell has a cost. We must find the cheapest path to the last cell.</li>
+<li>An unsorted list has every number from 0 to n except one. We must find it without extra memory.</li>
+<li>For each day&#39;s share price, we must find how many days pass until the price is higher.</li>
+<li>We must fill a Sudoku puzzle.</li>
+<li>A sorted array has repeated values. We must remove the repeats in place.</li>
+<li>We climb a staircase by 1 or 2 steps at a time. We must count the ways to reach the top.</li>
+<li>In a social network, we must find the fewest friend links between two people.</li>
+<li>In a list of page visits, we must find the longest run that has at most 3 different pages.</li>
+<li>We have as many notes of ₹500, ₹200, ₹100, ₹50 and ₹10 as we need. We must give change with the fewest notes.</li>
+<li>Bus ticket prices are sorted. We must find two tickets that cost exactly ₹1,000 together.</li>
+<li>We have the daily sales of a Jaipur shop for one year. We answer thousands of questions such as the total from day 40 to day 95.</li>
+<li>We have daily rainfall values. We must count the runs of days whose total divides by 5.</li>
+<li>A folder has files and other folders. We must find its total size.</li>
+<li>Train coaches are in a linked list. We must find the middle coach in one pass, without counting first.</li>
+<li>In a linked list, we must reverse every group of 3 nodes.</li>
+</ol>
+</div><div></div><h2 id="practice-answers">Practice answers</h2>
+<div><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Pattern</th>
+<th>Words that point to it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Binary search on the answer</td>
+<td>Lowest speed that is enough</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Stack</td>
+<td>Latest one first</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Trie</td>
+<td>First letters, suggestions</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Intervals</td>
+<td>Join ranges that overlap</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Binary search</td>
+<td>Sorted, first at or after</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Monotonic stack</td>
+<td>First shorter item on the right</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Intervals</td>
+<td>Start, end and overlap</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Hash map (a hash set)</td>
+<td>Check whether it exists, many times</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Topological sort</td>
+<td>Needs other packages, give an order</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Heap</td>
+<td>Top 10 while data arrives</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Fast and slow pointers</td>
+<td>Loop, without extra memory</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Heap</td>
+<td>Merge many sorted lists</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Sliding window</td>
+<td>Shortest part that contains all letters</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Union find</td>
+<td>Connected, while links are added</td>
+</tr>
+<tr>
+<td>15</td>
+<td>BFS from all rotten mangoes</td>
+<td>Spreads to neighbours each day</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Dynamic programming</td>
+<td>Cheapest path with only right and down moves</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Bit manipulation</td>
+<td>One missing number, no extra memory</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Monotonic stack</td>
+<td>How long until a higher value</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Backtracking</td>
+<td>Fill so that rules are not broken</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Two pointers</td>
+<td>Sorted, in place</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Dynamic programming</td>
+<td>Count the ways</td>
+</tr>
+<tr>
+<td>22</td>
+<td>BFS</td>
+<td>Fewest links, each with the same cost</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Sliding window</td>
+<td>Longest run with at most 3</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Greedy</td>
+<td>Fewest notes; the largest first is correct for these notes</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Two pointers</td>
+<td>Sorted, find two</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Prefix sum</td>
+<td>Totals of many ranges</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Prefix sum with a hash map</td>
+<td>Count runs whose total divides by 5</td>
+</tr>
+<tr>
+<td>28</td>
+<td>DFS (BFS also works)</td>
+<td>A tree inside a tree</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Fast and slow pointers</td>
+<td>Middle of a linked list</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Linked list reversal</td>
+<td>Reverse in groups</td>
+</tr>
+</tbody></table>
+</div><h2 id="the-pieces-together">The pieces together</h2>
+<table>
+<thead>
+<tr>
+<th>Kind of problem</th>
+<th>Patterns we think of first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Arrays and strings</td>
+<td>Hash map, prefix sum, two pointers, sliding window</td>
+</tr>
+<tr>
+<td>Linked lists</td>
+<td>Fast and slow pointers, linked list reversal</td>
+</tr>
+<tr>
+<td>Order of items</td>
+<td>Stack, monotonic stack, heap, intervals</td>
+</tr>
+<tr>
+<td>Searching a sorted range</td>
+<td>Binary search</td>
+</tr>
+<tr>
+<td>Trees, grids and graphs</td>
+<td>BFS, DFS, topological sort, union find</td>
+</tr>
+<tr>
+<td>Words</td>
+<td>Trie, hash map</td>
+</tr>
+<tr>
+<td>Choices</td>
+<td>Backtracking, greedy, dynamic programming</td>
+</tr>
+<tr>
+<td>Single bits</td>
+<td>Bit manipulation</td>
+</tr>
+</tbody></table>
+<p>For example, an interviewer says, &quot;We have the number of orders in each hour. Find the shortest stretch of hours with at least 500 orders.&quot; The data is an array, and the question asks for the shortest continuous part. Order counts are not negative, so we choose a sliding window.</p>
+<p>If the interviewer then says that returns can make an hour negative, we say that the simple sliding window no longer works, and we start from prefix sums. Explaining this change is as useful as writing the code.</p>
+<p>Before the next problem we solve, we write one line with the pattern and the words that pointed to it, and only then write the code.</p>
+</main>
+<script>
+(function(){
+var root=document.documentElement,buttons=document.querySelectorAll('.langs button');
+function paint(){buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===root.getAttribute('data-code')));});}
+buttons.forEach(function(b){b.addEventListener('click',function(){
+var top=b.getBoundingClientRect().top;
+root.setAttribute('data-code',b.dataset.lang);paint();
+window.scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'});
+try{localStorage.setItem('notes:code',b.dataset.lang);}catch(e){}
+});});
+paint();
+})();
+</script>
+</body>
+</html>

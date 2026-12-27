@@ -25,7 +25,8 @@ const marked = new Marked({
   },
 });
 
-const md = fs.readFileSync(mdPath, 'utf8');
+// A PDF cannot switch languages, so it prints only the Java block of a Java, Go, Python group.
+const md = fs.readFileSync(mdPath, 'utf8').replace(/(```java\n[\s\S]*?\n```)(\n+```(?:go|python)\n[\s\S]*?\n```)+/g, '$1');
 const title = (md.match(/^# (.+)$/m) || [, 'Document'])[1];
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>
 <link rel="stylesheet" href="${pathToFileURL(css).href}"></head><body>${marked.parse(md)}</body></html>`;
