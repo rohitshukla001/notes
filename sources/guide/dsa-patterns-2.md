@@ -34,7 +34,11 @@ In a company in Chennai, each manager has a list of the people who report to the
 
 **Output:** `3`
 
-**Constraints:** Up to 10,000 people and at most 100 levels. Every person except the head has exactly one manager.
+**Constraints:**
+
+- <code>1 &lt;= people &lt;= 10<sup>4</sup></code>
+- <code>1 &lt;= levels &lt;= 100</code>
+- Every person except the head has exactly one manager.
 
 </div>
 
@@ -92,7 +96,11 @@ Given a metro map that lists the stations we can reach from each station in one 
 
 **Output:** `3`
 
-**Constraints:** Up to 10,000 stations. Every stop takes the same time.
+**Constraints:**
+
+- <code>1 &lt;= stations &lt;= 10<sup>4</sup></code>
+- `start` and `target` are stations in `metro`.
+- Every stop takes the same time.
 
 </div>
 
@@ -180,7 +188,13 @@ A city has `places` places, numbered from 0. Each road is given as `[from, to, m
 
 **Output:** `4`
 
-**Constraints:** Up to 10,000 places and 50,000 roads. Each road takes 1 to 1,000 minutes.
+**Constraints:**
+
+- <code>1 &lt;= places &lt;= 10<sup>4</sup></code>
+- <code>0 &lt;= roads.length &lt;= 5 * 10<sup>4</sup></code>
+- <code>0 &lt;= from, to &lt; places</code>
+- <code>0 &lt;= start, target &lt; places</code>
+- <code>1 &lt;= minutes &lt;= 1000</code>
 
 </div>
 
@@ -297,7 +311,11 @@ Given a grid in which `"1"` is land and `"0"` is water, return the number of isl
 
 **Output:** `2`
 
-**Constraints:** The grid has up to 300 rows and 300 columns.
+**Constraints:**
+
+- <code>1 &lt;= grid.length &lt;= 300</code>
+- <code>1 &lt;= grid[i].length &lt;= 300</code>
+- `grid[i][j]` is `"0"` or `"1"`.
 
 </div>
 
@@ -398,7 +416,7 @@ def count_islands(grid):
 
 </div>
 
-<div style="break-inside: avoid">
+<div style="break-inside: avoid; line-height: 1.3">
 
 ## 15. Topological sort
 
@@ -414,7 +432,11 @@ A college has `courses` courses, numbered from 0. A pair `[a, b]` means `a` come
 
 **Output:** `[0, 1, 2]`
 
-**Constraints:** Up to 2,000 courses and 5,000 pairs.
+**Constraints:**
+
+- <code>1 &lt;= courses &lt;= 2000</code>
+- <code>0 &lt;= before.length &lt;= 5000</code>
+- <code>0 &lt;= a, b &lt; courses</code>
 
 </div>
 
@@ -518,7 +540,11 @@ There are `people` people, numbered from 0. Friendships arrive one at a time, an
 
 **Output:** `[4, 3, 2]`
 
-**Constraints:** Up to 1,00,000 people and 1,00,000 friendships.
+**Constraints:**
+
+- <code>1 &lt;= people &lt;= 10<sup>5</sup></code>
+- <code>0 &lt;= friendships.length &lt;= 10<sup>5</sup></code>
+- <code>0 &lt;= friendships[i][j] &lt; people</code>
 
 </div>
 
@@ -624,7 +650,12 @@ Design a data structure that stores city names and returns how many of them star
 
 **Output:** `2`
 
-**Constraints:** Up to 1,00,000 names and many prefix requests.
+**Constraints:**
+
+- <code>1 &lt;= names.length &lt;= 10<sup>5</sup></code>
+- <code>1 &lt;= names[i].length, prefix.length &lt;= 20</code>
+- `names[i]` and `prefix` contain only lowercase English letters.
+- There are many prefix requests.
 
 </div>
 
@@ -734,7 +765,12 @@ Given an array `values` of different positive numbers and a number `target`, ret
 
 **Output:** `[[2, 3, 5], [3, 7]]`
 
-**Constraints:** Up to 20 values, each from 1 to 100. `target` is from 1 to 200.
+**Constraints:**
+
+- <code>1 &lt;= values.length &lt;= 20</code>
+- <code>1 &lt;= values[i] &lt;= 100</code>
+- <code>1 &lt;= target &lt;= 200</code>
+- All numbers in `values` are different.
 
 </div>
 
@@ -831,7 +867,10 @@ Given an array `jumps`, where each number is the longest jump we can make from t
 
 **Output:** `true`
 
-**Constraints:** From 1 to 10,000 positions. Each number is from 0 to 10,000.
+**Constraints:**
+
+- <code>1 &lt;= jumps.length &lt;= 10<sup>4</sup></code>
+- <code>0 &lt;= jumps[i] &lt;= 10<sup>4</sup></code>
 
 </div>
 
@@ -895,7 +934,11 @@ Given coin values `coins` and an `amount`, return the fewest coins that make the
 
 **Output:** `2`
 
-**Constraints:** From 1 to 12 coin values, each from 1 to 10,000. `amount` is from 0 to 10,000.
+**Constraints:**
+
+- <code>1 &lt;= coins.length &lt;= 12</code>
+- <code>1 &lt;= coins[i] &lt;= 10<sup>4</sup></code>
+- <code>0 &lt;= amount &lt;= 10<sup>4</sup></code>
 
 </div>
 
@@ -967,7 +1010,12 @@ Given an array `numbers` in which every number appears twice except one, return 
 
 **Output:** `7`
 
-**Constraints:** Up to 30,000 numbers. Use O(1) extra memory.
+**Constraints:**
+
+- <code>1 &lt;= numbers.length &lt;= 3 * 10<sup>4</sup></code>
+- <code>-3 * 10<sup>4</sup> &lt;= numbers[i] &lt;= 3 * 10<sup>4</sup></code>
+- Every number appears twice, except one number that appears once.
+- Use <code>O(1)</code> extra memory.
 
 </div>
 
@@ -1128,7 +1176,12 @@ Given an array `orders` with the number of orders in each hour, and a number `ta
 
 **Output:** `3`
 
-**Constraints:** Up to 1,00,000 hours. An order count is never negative, and at least one stretch reaches the target.
+**Constraints:**
+
+- <code>1 &lt;= orders.length &lt;= 10<sup>5</sup></code>
+- <code>0 &lt;= orders[i] &lt;= 10<sup>4</sup></code>
+- <code>1 &lt;= target &lt;= 10<sup>9</sup></code>
+- At least one stretch reaches the target.
 
 </div>
 

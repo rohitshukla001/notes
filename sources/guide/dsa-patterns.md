@@ -56,7 +56,13 @@ Given an array `prices` with the item prices of a shop in Kanpur, and an amount 
 
 **Output:** `[2, 3]`
 
-**Constraints:** Up to 1,00,000 items, each priced from 1 to 1,00,000 rupees. The prices are not sorted. At most one pair exists, and the same item cannot be used twice.
+**Constraints:**
+
+- <code>2 &lt;= prices.length &lt;= 10<sup>5</sup></code>
+- <code>1 &lt;= prices[i] &lt;= 10<sup>5</sup></code>
+- <code>2 &lt;= target &lt;= 2 * 10<sup>5</sup></code>
+- `prices` is not sorted.
+- At most one pair exists, and the same item cannot be used twice.
 
 </div>
 
@@ -123,7 +129,11 @@ Given an array `orders` with the daily order count of a Chennai restaurant, and 
 
 **Output:** `3`
 
-**Constraints:** Up to 1,00,000 days. Each number is from -1,000 to 1,000, so it can be negative.
+**Constraints:**
+
+- <code>1 &lt;= orders.length &lt;= 10<sup>5</sup></code>
+- <code>-1000 &lt;= orders[i] &lt;= 1000</code>
+- <code>-10<sup>8</sup> &lt;= k &lt;= 10<sup>8</sup></code>
 
 </div>
 
@@ -192,7 +202,14 @@ Given an array `prices` of ticket prices sorted from low to high, and an amount 
 
 **Output:** `[1, 3]`
 
-**Constraints:** From 2 to 1,00,000 prices, each from 1 to 1,00,000 rupees. At most one pair exists, and the same ticket cannot be used twice. Use no extra memory.
+**Constraints:**
+
+- <code>2 &lt;= prices.length &lt;= 10<sup>5</sup></code>
+- <code>1 &lt;= prices[i] &lt;= 10<sup>5</sup></code>
+- <code>2 &lt;= target &lt;= 2 * 10<sup>5</sup></code>
+- `prices` is sorted from low to high.
+- At most one pair exists, and the same ticket cannot be used twice.
+- Use <code>O(1)</code> extra memory.
 
 </div>
 
@@ -272,7 +289,11 @@ Given an array `expenses` with our daily expenses in rupees, and a budget `limit
 
 **Output:** `3`
 
-**Constraints:** Up to 1,00,000 days. Every expense is from 1 to 10,000 rupees, and `limit` is 0 or more.
+**Constraints:**
+
+- <code>1 &lt;= expenses.length &lt;= 10<sup>5</sup></code>
+- <code>1 &lt;= expenses[i] &lt;= 10<sup>4</sup></code>
+- <code>0 &lt;= limit &lt;= 10<sup>9</sup></code>
 
 </div>
 
@@ -341,7 +362,10 @@ A metro line is stored as a linked list of stations. Given the head of the list,
 
 **Output:** `true`
 
-**Constraints:** Up to 10,000 stations. Use O(1) extra memory.
+**Constraints:**
+
+- <code>0 &lt;= stations.length &lt;= 10<sup>4</sup></code>
+- Use <code>O(1)</code> extra memory.
 
 </div>
 
@@ -426,7 +450,11 @@ The stations of a train route are stored as a linked list. Given the head of the
 
 **Output:** `["Kanpur", "Aligarh", "Delhi"]`
 
-**Constraints:** Up to 5,000 stations. Change the links of the given list, and use O(1) extra memory.
+**Constraints:**
+
+- <code>0 &lt;= stations.length &lt;= 5000</code>
+- We change the links of the given list.
+- Use <code>O(1)</code> extra memory.
 
 </div>
 
@@ -491,7 +519,10 @@ Given a string `s` that contains only brackets, return `true` if every bracket i
 
 **Output:** `true`
 
-**Constraints:** Up to 10,000 characters. The string contains only `()`, `[]` and `{}`.
+**Constraints:**
+
+- <code>1 &lt;= s.length &lt;= 10<sup>4</sup></code>
+- `s` contains only `(`, `)`, `[`, `]`, `{` and `}`.
 
 </div>
 
@@ -566,7 +597,10 @@ Given an array `temps` with the daily temperatures in Delhi, return for each day
 
 **Output:** `[43, 40, 43, -1, -1]`
 
-**Constraints:** Up to 1,00,000 days. Each temperature is from 1 to 50 degrees.
+**Constraints:**
+
+- <code>1 &lt;= temps.length &lt;= 10<sup>5</sup></code>
+- <code>1 &lt;= temps[i] &lt;= 50</code>
 
 </div>
 
@@ -636,7 +670,13 @@ Given an array `times` of order times sorted from early to late, and a time `t`,
 
 **Output:** `3`
 
-**Constraints:** Up to 10,00,000 orders. The answer must take O(log n) time.
+**Constraints:**
+
+- <code>1 &lt;= times.length &lt;= 10<sup>6</sup></code>
+- <code>0 &lt;= times[i] &lt;= 2359</code>
+- <code>0 &lt;= t &lt;= 2359</code>
+- `times` is sorted from early to late.
+- The answer must take <code>O(log n)</code> time.
 
 </div>
 
@@ -700,7 +740,10 @@ A truck in Mumbai makes one trip each day and must deliver all the parcels withi
 
 **Output:** `15`
 
-**Constraints:** From 1 to 50,000 parcels, each weighing from 1 to 500. `days` is from 1 to the number of parcels.
+**Constraints:**
+
+- <code>1 &lt;= days &lt;= parcels.length &lt;= 5 * 10<sup>4</sup></code>
+- <code>1 &lt;= parcels[i] &lt;= 500</code>
 
 </div>
 
@@ -798,7 +841,12 @@ Given the scores of a game in Bengaluru as an array `scores`, and a number `k`, 
 
 **Output:** `80`
 
-**Constraints:** Up to 1,00,000 scores. `k` is from 1 to the number of scores, and it is usually small. Repeated scores count separately.
+**Constraints:**
+
+- <code>1 &lt;= k &lt;= scores.length &lt;= 10<sup>5</sup></code>
+- <code>0 &lt;= scores[i] &lt;= 10<sup>4</sup></code>
+- `k` is usually small.
+- Repeated scores count separately.
 
 </div>
 
@@ -882,7 +930,12 @@ Given the bookings of a meeting room as pairs of start and end hours, merge all 
 
 **Output:** `[[9, 12], [13, 14]]`
 
-**Constraints:** Up to 10,000 bookings. Each start is before its end. They are not sorted.
+**Constraints:**
+
+- <code>1 &lt;= bookings.length &lt;= 10<sup>4</sup></code>
+- <code>bookings[i].length == 2</code>
+- <code>0 &lt;= bookings[i][0] &lt; bookings[i][1] &lt;= 24</code>
+- `bookings` is not sorted.
 
 </div>
 
