@@ -1,7 +1,5 @@
 # DSA (Data Structures and Algorithms) Patterns: Part 1
 
-This is Part 1, with patterns 1 to 11, from hash map to intervals. Part 2 has patterns 12 to 21 and the practice questions.
-
 ## How to choose a pattern
 
 We follow these steps before writing code.
