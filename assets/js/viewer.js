@@ -7,6 +7,8 @@ globalThis.pdfjsLib = pdfjsLib;
 const { EventBus, PDFLinkService, PDFFindController, PDFViewer, LinkTarget, FindState } =
   await import('/assets/vendor/pdfjs/web/pdf_viewer.mjs');
 
+const { codeSwitch } = await import('/assets/js/code-switch.js?v=1');
+
 const VENDOR = '/assets/vendor/pdfjs/';
 pdfjsLib.GlobalWorkerOptions.workerSrc = VENDOR + 'build/pdf.worker.min.mjs';
 
@@ -564,6 +566,7 @@ async function load() {
     return;
   }
 
+  codeSwitch({ eventBus, viewer, path: req.path });
   viewer.setDocument(pdfDoc);
   linkService.setDocument(pdfDoc, null);
   el.pageCount.textContent = String(pdfDoc.numPages);

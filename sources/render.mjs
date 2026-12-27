@@ -25,11 +25,26 @@ const marked = new Marked({
   },
 });
 
-// A PDF cannot switch languages, so it prints only the Java block of a Java, Go, Python group.
-const md = fs.readFileSync(mdPath, 'utf8').replace(/(```java\n[\s\S]*?\n```)(\n+```(?:go|python)\n[\s\S]*?\n```)+/g, '$1');
+// A PDF cannot switch languages. So a Java, Go, Python group prints the Java block, with a link to
+// itself that marks its position. The Go and Python code go into a file beside the PDF, and our
+// viewer shows them over the block (assets/js/code-switch.js).
+const groups = [];
+const md = fs.readFileSync(mdPath, 'utf8').replace(
+  /```java\n([\s\S]*?)\n```\n+```go\n([\s\S]*?)\n```\n+```python\n([\s\S]*?)\n```/g,
+  (all, java, go, python) => {
+    const i = groups.push({ go, python }) - 1;
+    return `<div class="code-switch" id="codeswitch-${i}"><a href="#codeswitch-${i}"></a>\n\n\`\`\`java\n${java}\n\`\`\`\n\n</div>`;
+  },
+);
+// The space above each block is where the viewer puts the buttons.
+const switchStyle = groups.length ? `<style>
+.code-switch{position:relative;padding-top:20pt;margin:var(--space-4) 0;break-inside:avoid}
+.code-switch pre{margin:0}
+.code-switch>a{position:absolute;left:0;right:0;top:20pt;bottom:0}
+</style>` : '';
 const title = (md.match(/^# (.+)$/m) || [, 'Document'])[1];
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>
-<link rel="stylesheet" href="${pathToFileURL(css).href}"></head><body>${marked.parse(md)}</body></html>`;
+<link rel="stylesheet" href="${pathToFileURL(css).href}">${switchStyle}</head><body>${marked.parse(md)}</body></html>`;
 // next to the source, so that images with relative paths are found
 const htmlPath = path.resolve(path.dirname(mdPath), '.' + path.basename(mdPath, '.md') + '.tmp.html');
 fs.writeFileSync(htmlPath, html);
@@ -59,6 +74,22 @@ await page.pdf({
   displayHeaderFooter: false,
   margin: { top: '11mm', right: '10mm', bottom: '12mm', left: '10mm' },
 });
+if (groups.length) {
+  await page.emulateMediaType('print');
+  // CSS pixels to PDF points
+  const size = await page.evaluate(() => {
+    const code = getComputedStyle(document.querySelector('.code-switch code'));
+    const box = getComputedStyle(document.querySelector('.code-switch pre'));
+    return {
+      font: parseFloat(code.fontSize) * 0.75,
+      line: parseFloat(box.lineHeight) / parseFloat(box.fontSize),
+      pad: parseFloat(box.paddingTop) * 0.75,
+    };
+  });
+  const highlight = (text, language) => hljs.highlight(text, { language }).value;
+  const blocks = groups.map((g) => ({ go: highlight(g.go, 'go'), python: highlight(g.python, 'python') }));
+  fs.writeFileSync(outPdf.replace(/\.pdf$/i, '.code.json'), JSON.stringify({ ...size, blocks }));
+}
 await browser.close();
 fs.rmSync(htmlPath);
 console.log('wrote', outPdf);
