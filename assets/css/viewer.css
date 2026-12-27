@@ -149,12 +149,17 @@ body { overflow:hidden; }
 
 /* Dark pages. In dark mode the page image is inverted and its hues turned
    back, so white paper becomes dark grey and coloured code keeps roughly its
-   colour. Printing is not affected. */
+   colour. The code box and unpressed buttons of the language switcher lie over
+   the image, so they get the same filter. Printing is not affected. */
 :root[data-theme="dark"] .pdfViewer .page { background-color:#1A1C22; }
-:root[data-theme="dark"] .pdfViewer .canvasWrapper { filter:invert(0.9) hue-rotate(180deg); }
+:root[data-theme="dark"] .pdfViewer .canvasWrapper,
+:root[data-theme="dark"] .code-switch pre,
+:root[data-theme="dark"] .code-switch button[aria-pressed="false"] { filter:invert(0.9) hue-rotate(180deg); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pdfViewer .page { background-color:#1A1C22; }
-  :root:not([data-theme="light"]) .pdfViewer .canvasWrapper { filter:invert(0.9) hue-rotate(180deg); }
+  :root:not([data-theme="light"]) .pdfViewer .canvasWrapper,
+  :root:not([data-theme="light"]) .code-switch pre,
+  :root:not([data-theme="light"]) .code-switch button[aria-pressed="false"] { filter:invert(0.9) hue-rotate(180deg); }
 }
 /* The text layer is invisible text laid over the page image for selection.
    The site-wide ::selection rule gives selected text a colour, which made
@@ -270,8 +275,8 @@ body { overflow:hidden; }
   .page-total { font-size:var(--text-xs); }
 }
 
-/* Code language switcher on a PDF page (assets/js/code-switch.js). The page is always
-   white, so these colors match the PDF's own code blocks in both themes. */
+/* Code language switcher on a PDF page (assets/js/code-switch.js). These are the light
+   colors of the PDF's own code blocks. Dark mode inverts them with the page, above. */
 .pdfViewer .annotationLayer a[href^="#codeswitch-"] { display:none; }
 .code-switch { position:absolute; z-index:5; pointer-events:none; text-align:left; }
 .code-switch-bar {
