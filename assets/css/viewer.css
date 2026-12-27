@@ -276,11 +276,11 @@ body { overflow:hidden; }
 .code-switch { position:absolute; z-index:5; pointer-events:none; text-align:left; }
 .code-switch-bar {
   position:absolute; left:0; bottom:100%; display:flex; pointer-events:auto;
-  gap:calc(var(--scale-factor) * 3px); margin-bottom:calc(var(--scale-factor) * 3px);
+  gap:calc(var(--scale-factor) * 4px); margin-bottom:calc(var(--scale-factor) * 3px);
 }
 .code-switch-bar button {
-  font:inherit; font-size:max(11px, calc(var(--scale-factor) * 8px)); line-height:1.3; cursor:pointer;
-  padding:0.1em 0.9em; border-radius:999px; color:#4b5057; background:#fff; border:1px solid #d8dce1;
+  font:inherit; font-size:max(11px, calc(var(--scale-factor) * 10.5px)); line-height:1.3; cursor:pointer;
+  padding:0.2em 1.2em; border-radius:999px; color:#4b5057; background:#fff; border:1px solid #d8dce1;
 }
 .code-switch-bar button[aria-pressed="true"] { color:#fff; background:var(--accent); border-color:var(--accent); }
 .code-switch pre {

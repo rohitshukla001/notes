@@ -584,3 +584,19 @@ hr {
 /* Hidden element that sets the footer string, e.g.
    <span class="doc-footer">Reputation Management — Internal</span> */
 .doc-footer { string-set: doc-footer content(); display: none; }
+
+/* Interview question block: the background of a code block, with a bar that sets it apart */
+.question {
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  line-height: 1.35;
+  background: var(--color-surface-alt);
+  border: 0.5pt solid var(--color-border);
+  border-left: 3pt solid var(--color-accent);
+  border-radius: var(--radius);
+  break-inside: avoid;
+}
+.question p { margin: 0 0 2pt; }
+.question p:last-child { margin-bottom: 0; }
+.question p:first-child strong { color: var(--color-accent-strong); }
+.question code { background: #fff; }

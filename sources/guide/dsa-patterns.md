@@ -55,7 +55,21 @@ This table is the quickest way to start. The words only suggest a pattern, so we
 
 A **hash map** stores keys with values, so we can find a key without searching the whole list.
 
-For example, a shop in Kanpur has items priced ₹8, ₹3, ₹11 and ₹5, and we must find two items whose total is exactly ₹16. For each price, we ask whether we have already seen 16 minus that price.
+<div class="question">
+
+**Interview question: Two Sum**
+
+Given an array `prices` with the item prices of a shop in Kanpur, and an amount `target`, return the indices of the two items whose prices add up to `target`. Return an empty array if there is no such pair.
+
+**Input:** `prices = [8, 3, 11, 5]`, `target = 16`
+
+**Output:** `[2, 3]`
+
+**Constraints:** Up to 1,00,000 items. The prices are not sorted.
+
+</div>
+
+For each price, we ask whether we have already seen 16 minus that price.
 
 **Signals.** The problem asks us to find a value again and again, to count how many times something appears, to find repeated values, or to group items that share something. The data is usually not sorted. If we only need to know that a value exists, we use a hash set.
 
@@ -108,7 +122,19 @@ def two_sum(a, target):
 
 A **prefix sum** is the total of all numbers from the start of an array up to a position.
 
-For example, the daily orders of a Chennai restaurant are `3, 4, -7, 7`, where a negative number means returns. We must count the runs of days whose total is exactly 7. There are three such runs.
+<div class="question">
+
+**Interview question: Runs with a given total**
+
+Given an array `orders` with the daily order count of a Chennai restaurant, and a number `k`, return how many runs of days in a row have a total of exactly `k`. A negative number means more returns than orders.
+
+**Input:** `orders = [3, 4, -7, 7]`, `k = 7`
+
+**Output:** `3`
+
+**Constraints:** Up to 1,00,000 days. The numbers can be negative.
+
+</div>
 
 **Signals.** The problem asks for the sum of a range many times, or for the number of subarrays with a given sum or a sum that divides by k.
 
@@ -164,7 +190,21 @@ def count_subarrays(a, k):
 
 **Two pointers** means keeping two positions in the data and moving them based on what we find.
 
-For example, the ticket prices `2, 4, 7, 11, 15` are sorted, and we must find two that add up to 15. We start with the smallest and the largest price, and we reach 4 and 11.
+<div class="question">
+
+**Interview question: Two tickets in a sorted list**
+
+Given an array `prices` of ticket prices sorted from low to high, and an amount `target`, return the indices of two tickets whose prices add up to `target`. Return an empty array if there is no such pair.
+
+**Input:** `prices = [2, 4, 7, 11, 15]`, `target = 15`
+
+**Output:** `[1, 3]`
+
+**Constraints:** Up to 1,00,000 prices. Use no extra memory.
+
+</div>
+
+We start with the smallest and the largest price, and we reach 4 and 11.
 
 **Signals.** The array is sorted, or we may sort it. The problem asks for a pair or a group of three, compares both ends, or asks us to remove or move values in place.
 
@@ -230,7 +270,19 @@ def pair_in_sorted(a, target):
 
 A **sliding window** is a continuous part of an array or string whose start and end move only forward.
 
-For example, we have daily expenses `4, 2, 1, 1, 3` in rupees, and we must find the longest run of days with a total of at most ₹5. The answer is 3 days.
+<div class="question">
+
+**Interview question: Longest run within a budget**
+
+Given an array `expenses` with our daily expenses in rupees, and a budget `limit`, return the length of the longest run of days in a row whose total is at most `limit`.
+
+**Input:** `expenses = [4, 2, 1, 1, 3]`, `limit = 5`
+
+**Output:** `3`
+
+**Constraints:** Up to 1,00,000 days. Every expense is positive.
+
+</div>
 
 **Signals.** The problem asks for the longest, shortest or best continuous part that follows a rule. The words "subarray" or "substring" appear together with "at most", "at least", "no repeating" or "of size k".
 
@@ -287,7 +339,19 @@ def longest_within(a, limit):  # all numbers are positive
 
 **Fast and slow pointers** are two pointers on the same list, where one moves one step and the other moves two steps.
 
-For example, a metro line is stored as a linked list, and we must find whether it goes round in a loop.
+<div class="question">
+
+**Interview question: Loop in a metro line**
+
+A metro line is stored as a linked list of stations. Given the head of the list, return `true` if the line goes round in a loop, and `false` otherwise.
+
+**Input:** `stations = ["A", "B", "C", "D"]`, `loops_back_to = 1`, so the station after D is B
+
+**Output:** `true`
+
+**Constraints:** Up to 10,000 stations. Use O(1) extra memory.
+
+</div>
 
 **Signals.** The problem has a linked list and asks about a cycle, the middle node or the place where a cycle starts. It also appears when a number is changed by the same rule again and again, and we must find whether the values repeat.
 
@@ -360,7 +424,19 @@ def has_cycle(head):
 
 **Linked list reversal** means changing each link so that it points to the previous node.
 
-For example, the stations of a train route are in a linked list from Delhi to Kanpur, and we need the list for the return journey.
+<div class="question">
+
+**Interview question: Return journey**
+
+The stations of a train route are stored as a linked list. Given the head of the list, reverse the list for the return journey and return the new head.
+
+**Input:** `stations = ["Delhi", "Aligarh", "Kanpur"]`
+
+**Output:** `["Kanpur", "Aligarh", "Delhi"]`
+
+**Constraints:** Up to 5,000 stations. Change the links of the given list, and use O(1) extra memory.
+
+</div>
 
 **Signals.** The problem asks us to reverse a whole list or a part of it, reverse nodes in groups, or check whether a list reads the same from both ends without extra memory.
 
@@ -413,7 +489,19 @@ def reverse(head):
 
 A **stack** is a list where the item added last is removed first.
 
-For example, we must check that the brackets in `{[()]}` are closed in the correct order.
+<div class="question">
+
+**Interview question: Balanced brackets**
+
+Given a string `s` that contains only brackets, return `true` if every bracket is closed by the same type of bracket in the correct order, and `false` otherwise.
+
+**Input:** `s = "{[()]}"`
+
+**Output:** `true`
+
+**Constraints:** Up to 10,000 characters.
+
+</div>
 
 **Signals.** The problem has nested things, such as brackets, folders or expressions. It also appears with "undo", "back" and "the most recent one first".
 
@@ -476,7 +564,19 @@ def is_balanced(s):
 
 A **monotonic stack** is a stack whose values always stay in increasing or decreasing order.
 
-For example, the temperatures in Delhi are `41, 39, 40, 43, 38`. For each day, we must find the next temperature that is higher. The answers are `43, 40, 43`, and none for the last two days.
+<div class="question">
+
+**Interview question: Next warmer day**
+
+Given an array `temps` with the daily temperatures in Delhi, return for each day the next temperature that is higher. Use `-1` if no later day is warmer.
+
+**Input:** `temps = [41, 39, 40, 43, 38]`
+
+**Output:** `[43, 40, 43, -1, -1]`
+
+**Constraints:** Up to 1,00,000 days.
+
+</div>
 
 **Signals.** For each item, the problem asks for the next or previous item that is greater or smaller. Words such as "how long until" or "how far can we see" also point to it.
 
@@ -534,7 +634,19 @@ def next_warmer(temps):
 
 **Binary search** finds an answer by removing half of the possible values at each step.
 
-For example, order times are sorted, and we must find the first order at or after a given time.
+<div class="question">
+
+**Interview question: First order after a time**
+
+Given an array `times` of order times sorted from early to late, and a time `t`, return the index of the first order placed at or after `t`. Return the length of the array if there is none.
+
+**Input:** `times = [900, 915, 940, 1005, 1030]`, `t = 945`
+
+**Output:** `3`
+
+**Constraints:** Up to 10,00,000 orders. The answer must take O(log n) time.
+
+</div>
 
 **Signals.** The data is sorted, or the problem asks for O(log n). The words "first", "last" or "position to insert" often appear.
 
@@ -584,7 +696,23 @@ def first_at_least(a, target):  # a is sorted
 
 <div style="break-inside: avoid">
 
-**Binary search can also work on the answer.** Suppose a truck must carry parcels in their given order within 5 days, and we need its smallest capacity. If one capacity works, every bigger capacity also works. So we search between the smallest and largest possible capacity.
+**Binary search can also work on the answer.** Here we search for the answer itself, not for a value in an array.
+
+<div class="question">
+
+**Interview question: Smallest truck**
+
+A truck in Mumbai makes one trip each day and must deliver all the parcels within `days` days. The parcels are loaded in the given order. Return the smallest capacity of the truck that makes this possible.
+
+**Input:** `parcels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`, `days = 5`
+
+**Output:** `15`
+
+**Constraints:** Up to 50,000 parcels. Each weight is from 1 to 500.
+
+</div>
+
+If one capacity works, every bigger capacity also works. So we search between the smallest and largest possible capacity.
 
 The signals are "the smallest value that works" and "make the largest part as small as possible".
 
@@ -668,7 +796,19 @@ def smallest_truck(parcels, days):
 
 A **heap** is a structure that always gives us the smallest item, or the largest item, quickly. In Java it is the `PriorityQueue`, in Go we use `container/heap`, and in Python we use `heapq`.
 
-For example, a game in Bengaluru has the scores `50, 90, 70, 60, 80`, and the second highest score is 80.
+<div class="question">
+
+**Interview question: K-th highest score**
+
+Given the scores of a game in Bengaluru as an array `scores`, and a number `k`, return the k-th highest score.
+
+**Input:** `scores = [50, 90, 70, 60, 80]`, `k = 2`
+
+**Output:** `80`
+
+**Constraints:** Up to 1,00,000 scores, and `k` is much smaller than the number of scores.
+
+</div>
 
 **Signals.** The problem asks for the top k, the k-th largest or the closest k items. It also appears when we merge many sorted lists, or keep taking the smallest item while new items arrive.
 
@@ -738,7 +878,19 @@ A shortest path where the steps have different costs also uses a heap. This meth
 
 An **interval** is a range with a start and an end, and this pattern handles many of them together.
 
-For example, a meeting room has bookings from 9 to 11, 13 to 14 and 10 to 12, and we must join the ones that overlap. The result is 9 to 12 and 13 to 14.
+<div class="question">
+
+**Interview question: Merge meeting room bookings**
+
+Given the bookings of a meeting room as pairs of start and end hours, merge all the bookings that overlap and return the merged list.
+
+**Input:** `bookings = [[9, 11], [13, 14], [10, 12]]`
+
+**Output:** `[[9, 12], [13, 14]]`
+
+**Constraints:** Up to 10,000 bookings. They are not sorted.
+
+</div>
 
 **Signals.** The input is a list of pairs, such as meetings, bookings or time slots. The problem asks us to merge them, insert one, find overlaps or find free time.
 
@@ -801,7 +953,19 @@ To find how many rooms we need, we also keep a heap of the end times of the runn
 
 **BFS (Breadth-First Search)** visits all places one step away, then all places two steps away, and so on.
 
-For example, in a metro map, we must find the fewest stops from one station to another.
+<div class="question">
+
+**Interview question: Fewest stops**
+
+Given a metro map that lists the stations we can reach from each station in one stop, a `start` station and a `target` station, return the fewest stops needed. Return `-1` if we cannot reach the target.
+
+**Input:** `metro = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": ["E"]}`, `start = "A"`, `target = "E"`
+
+**Output:** `3`
+
+**Constraints:** Up to 10,000 stations. Every stop takes the same time.
+
+</div>
 
 **Signals.** The problem asks for the fewest steps or moves, the nearest item, or a tree level by level. Something that spreads to its neighbours every minute also points to BFS.
 
@@ -881,7 +1045,19 @@ def fewest_stops(metro, start, target):
 
 **DFS (Depth-First Search)** follows one path as far as it can, then comes back and tries the next path.
 
-For example, a grid shows land as `1` and water as `0`, and we must count the islands.
+<div class="question">
+
+**Interview question: Number of islands**
+
+Given a grid in which `"1"` is land and `"0"` is water, return the number of islands. Land cells that touch up, down, left or right belong to the same island.
+
+**Input:** `grid = [["1", "1", "0"], ["0", "1", "0"], ["0", "0", "1"]]`
+
+**Output:** `2`
+
+**Constraints:** The grid has up to 300 rows and 300 columns.
+
+</div>
 
 **Signals.** The problem asks about connected areas, whether a path exists, all paths, or the height, depth or path sum of a tree.
 
@@ -977,7 +1153,19 @@ def count_islands(grid):
 
 A **topological sort** puts tasks in an order where every task comes after the tasks that it needs.
 
-For example, in a college, course 0 must be done before course 1, and course 1 before course 2. So the order is 0, 1, 2.
+<div class="question">
+
+**Interview question: Course order**
+
+A college has `courses` courses, numbered from 0. A pair `[a, b]` means `a` comes before `b`. Return an order to do all courses, or an empty array if there is none.
+
+**Input:** `courses = 3`, `before = [[0, 1], [1, 2]]`
+
+**Output:** `[0, 1, 2]`
+
+**Constraints:** Up to 2,000 courses and 5,000 pairs.
+
+</div>
 
 **Signals.** The problem has tasks, courses, packages or build steps with "before", "after" or "depends on". It asks for a valid order, or whether all of them can be finished.
 
@@ -1069,7 +1257,19 @@ def course_order(courses, before):  # [a, b]: a first
 
 **Union find** keeps track of groups, so we can join two groups and ask whether two items are in the same group.
 
-For example, five people have the friendships 0-1, 1-2 and 3-4, and there are 2 friend groups.
+<div class="question">
+
+**Interview question: Friend groups**
+
+There are `people` people, numbered from 0, and a list of friendships. Friends of friends are in the same group. Return the number of friend groups.
+
+**Input:** `people = 5`, `friendships = [[0, 1], [1, 2], [3, 4]]`
+
+**Output:** `2`
+
+**Constraints:** Up to 1,00,000 people. New friendships keep arriving.
+
+</div>
 
 **Signals.** The problem asks for the number of connected groups, or whether two items are connected while new links keep arriving. It also finds the link that creates a cycle in a graph without directions.
 
@@ -1156,7 +1356,19 @@ def count_groups(people, friendships):
 
 A **trie** is a tree of letters, where words with the same beginning share the same path.
 
-For example, we store `chennai`, `chandigarh` and `kanpur`, and 2 of these city names start with `ch`.
+<div class="question">
+
+**Interview question: City name search**
+
+Design a data structure that stores city names and returns how many of them start with a given prefix.
+
+**Input:** `names = ["chennai", "chandigarh", "kanpur"]`, `prefix = "ch"`
+
+**Output:** `2`
+
+**Constraints:** Up to 1,00,000 names and many prefix requests.
+
+</div>
 
 **Signals.** The problem has many words and asks about prefixes, search suggestions, or finding many words in a grid of letters.
 
@@ -1251,7 +1463,19 @@ class Trie:
 
 **Backtracking** builds an answer one choice at a time, and removes the last choice to try another one.
 
-For example, from the values `2, 3, 5, 7`, we must list every group that adds up to 10. The groups are `2, 3, 5` and `3, 7`.
+<div class="question">
+
+**Interview question: Groups that add up to a total**
+
+Given an array `values` of different positive numbers and a number `target`, return every group of values that adds up to `target`. Each value can be used only once in a group.
+
+**Input:** `values = [2, 3, 5, 7]`, `target = 10`
+
+**Output:** `[[2, 3, 5], [3, 7]]`
+
+**Constraints:** Up to 20 values.
+
+</div>
 
 **Signals.** The problem asks for all answers, such as every subset, combination or order. Puzzles such as Sudoku, or placing items so that no two attack each other, are also common. The input is small, often 20 items or fewer.
 
@@ -1336,9 +1560,21 @@ def combinations(a, target):  # positive numbers
 
 A **greedy** solution takes the best choice available now and never changes it.
 
-For example, in the list `2, 3, 1, 1, 4`, each number is the longest jump from that position, and we must check whether we can reach the end.
+<div class="question">
 
-**Signals.** The problem asks for the most or fewest of something, and there is a clear best choice at each step, often after sorting. For example, to attend the most meetings, we always take the one that ends first.
+**Interview question: Can we reach the end**
+
+Given an array `jumps`, where each number is the longest jump we can make from that position, start at the first position and return `true` if we can reach the last one.
+
+**Input:** `jumps = [2, 3, 1, 1, 4]`
+
+**Output:** `true`
+
+**Constraints:** Up to 10,000 positions. No number is negative.
+
+</div>
+
+**Signals.** The problem asks for the most or fewest of something, and there is a clear best choice at each step, often after sorting. In the question “attend the most meetings”, we always take the meeting that ends first.
 
 **Why we need it.** It is usually the shortest and fastest solution. Here we only remember the furthest position that we can reach.
 
@@ -1388,7 +1624,19 @@ def can_reach_end(jumps):
 
 **Dynamic programming** solves a problem by solving smaller problems once and saving their answers.
 
-For example, we have coins of 1, 3 and 4, and we must make 6 with the fewest coins. The answer is 2 coins.
+<div class="question">
+
+**Interview question: Fewest coins**
+
+Given coin values `coins` and an `amount`, return the fewest coins that make the amount. We can use each coin any number of times. Return `-1` if it is not possible.
+
+**Input:** `coins = [1, 3, 4]`, `amount = 6`
+
+**Output:** `2`
+
+**Constraints:** Up to 12 coin values, and `amount` is up to 10,000.
+
+</div>
 
 **Signals.** The problem asks for the number of ways, the smallest or largest result, or whether something is possible. Each choice changes what we can choose next, and the same smaller problem appears again and again.
 
@@ -1448,7 +1696,19 @@ def fewest_coins(coins, amount):
 
 **Bit manipulation** means working directly with the bits of a number.
 
-For example, in `4, 7, 9, 4, 9`, every number appears twice except one, and we must find it.
+<div class="question">
+
+**Interview question: The number without a pair**
+
+Given an array `numbers` in which every number appears twice except one, return the number that appears only once.
+
+**Input:** `numbers = [4, 7, 9, 4, 9]`
+
+**Output:** `7`
+
+**Constraints:** Up to 30,000 numbers. Use O(1) extra memory.
+
+</div>
 
 **Signals.** The problem says that numbers appear twice except one or two, talks about powers of two or set bits, or asks for no extra memory. A small set of on and off choices can also be stored in one number.
 
@@ -1485,6 +1745,8 @@ def only_once(a):  # others appear twice
 **It does not fit** when numbers can appear any number of times. We count them with a hash map.
 
 </div>
+
+<div style="break-before: page"></div>
 
 ## Problems that look the same
 
@@ -1595,7 +1857,21 @@ For each problem, we name the pattern and the words that pointed to it. We do no
 | Choices | Backtracking, greedy, dynamic programming |
 | Single bits | Bit manipulation |
 
-For example, an interviewer says, "We have the number of orders in each hour. Find the shortest stretch of hours with at least 500 orders." The data is an array, and the question asks for the shortest continuous part. Order counts are not negative, so we choose a sliding window.
+<div class="question">
+
+**Interview question: Shortest busy stretch**
+
+Given an array `orders` with the number of orders in each hour, and a number `target`, return the length of the shortest stretch of hours in a row with at least `target` orders.
+
+**Input:** `orders = [120, 300, 90, 250, 200]`, `target = 500`
+
+**Output:** `3`
+
+**Constraints:** Up to 1,00,000 hours. An order count is never negative, and at least one stretch reaches the target.
+
+</div>
+
+The data is an array, and the question asks for the shortest continuous part. Order counts are not negative, so we choose a sliding window.
 
 If the interviewer then says that returns can make an hour negative, we say that the simple sliding window no longer works, and we start from prefix sums. Explaining this change is as useful as writing the code.
 
