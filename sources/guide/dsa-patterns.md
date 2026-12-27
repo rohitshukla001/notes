@@ -66,7 +66,9 @@ static int[] twoSum(int[] a, int target) {
     Map<Integer, Integer> seen = new HashMap<>();  // value -> index
     for (int i = 0; i < a.length; i++) {
         Integer j = seen.get(target - a[i]);
-        if (j != null) return new int[] {j, i};
+        if (j != null) {
+            return new int[] {j, i};
+        }
         seen.put(a[i], i);
     }
     return new int[0];
@@ -88,7 +90,7 @@ func twoSum(a []int, target int) []int {
 
 ```python
 def two_sum(a, target):
-    seen = {}                              # value -> index
+    seen = {}  # value -> index
     for i, x in enumerate(a):
         if target - x in seen:
             return [seen[target - x], i]
@@ -143,7 +145,7 @@ func countSubarrays(a []int, k int) int {
 
 ```python
 def count_subarrays(a, k):
-    seen = {0: 1}                          # prefix sum -> times seen
+    seen = {0: 1}  # prefix sum -> times seen
     total = count = 0
     for x in a:
         total += x
@@ -173,9 +175,14 @@ static int[] pairInSorted(int[] a, int target) {
     int left = 0, right = a.length - 1;
     while (left < right) {
         int sum = a[left] + a[right];
-        if (sum == target) return new int[] {left, right};
-        if (sum < target) left++;
-        else right--;
+        if (sum == target) {
+            return new int[] {left, right};
+        }
+        if (sum < target) {
+            left++;
+        } else {
+            right--;
+        }
     }
     return new int[0];
 }
@@ -230,11 +237,13 @@ For example, we have daily expenses `4, 2, 1, 1, 3` in rupees, and we must find 
 **Why we need it.** Checking every part takes O(n²) or more. With a window, we add the new item at the right and remove items from the left until the rule is true again. Each item enters once and leaves once, so the time is O(n).
 
 ```java
-static int longestWithin(int[] a, int limit) {   // all numbers are positive
+static int longestWithin(int[] a, int limit) {  // all numbers are positive
     int left = 0, sum = 0, best = 0;
     for (int right = 0; right < a.length; right++) {
-        sum += a[right];                         // grow the window
-        while (sum > limit) sum -= a[left++];    // shrink it until it is valid
+        sum += a[right];  // grow the window
+        while (sum > limit) {
+            sum -= a[left++];  // shrink it until it is valid
+        }
         best = Math.max(best, right - left + 1);
     }
     return best;
@@ -245,7 +254,7 @@ static int longestWithin(int[] a, int limit) {   // all numbers are positive
 func longestWithin(a []int, limit int) int { // all numbers are positive
 	left, sum, best := 0, 0, 0
 	for right, x := range a {
-		sum += x // grow the window
+		sum += x          // grow the window
 		for sum > limit { // shrink it until it is valid
 			sum -= a[left]
 			left++
@@ -257,11 +266,11 @@ func longestWithin(a []int, limit int) int { // all numbers are positive
 ```
 
 ```python
-def longest_within(a, limit):              # all numbers are positive
+def longest_within(a, limit):  # all numbers are positive
     left = total = best = 0
     for right, x in enumerate(a):
-        total += x                         # grow the window
-        while total > limit:               # shrink it until it is valid
+        total += x  # grow the window
+        while total > limit:  # shrink it until it is valid
             total -= a[left]
             left += 1
         best = max(best, right - left + 1)
@@ -288,15 +297,19 @@ For example, a metro line is stored as a linked list, and we must find whether i
 static class Node {
     int value;
     Node next;
-    Node(int value) { this.value = value; }
+    Node(int value) {
+        this.value = value;
+    }
 }
 
 static boolean hasCycle(Node head) {
     Node slow = head, fast = head;
     while (fast != null && fast.next != null) {
-        slow = slow.next;                        // one step
-        fast = fast.next.next;                   // two steps
-        if (slow == fast) return true;
+        slow = slow.next;  // one step
+        fast = fast.next.next;  // two steps
+        if (slow == fast) {
+            return true;
+        }
     }
     return false;
 }
@@ -330,8 +343,8 @@ class Node:
 def has_cycle(head):
     slow = fast = head
     while fast and fast.next:
-        slow = slow.next                   # one step
-        fast = fast.next.next              # two steps
+        slow = slow.next  # one step
+        fast = fast.next.next  # two steps
         if slow is fast:
             return True
     return False
@@ -357,8 +370,8 @@ For example, the stations of a train route are in a linked list from Delhi to Ka
 static Node reverse(Node head) {
     Node previous = null;
     while (head != null) {
-        Node next = head.next;                   // save the rest first
-        head.next = previous;                    // turn the link around
+        Node next = head.next;  // save the rest first
+        head.next = previous;  // turn the link around
         previous = head;
         head = next;
     }
@@ -383,8 +396,8 @@ func reverse(head *Node) *Node {
 def reverse(head):
     previous = None
     while head:
-        rest = head.next                   # save the rest first
-        head.next = previous               # turn the link around
+        rest = head.next  # save the rest first
+        head.next = previous  # turn the link around
         previous = head
         head = rest
     return previous
@@ -410,10 +423,15 @@ For example, we must check that the brackets in `{[()]}` are closed in the corre
 static boolean isBalanced(String s) {
     Deque<Character> open = new ArrayDeque<>();
     for (char c : s.toCharArray()) {
-        if (c == '(') open.push(')');            // the closer we expect
-        else if (c == '[') open.push(']');
-        else if (c == '{') open.push('}');
-        else if (open.isEmpty() || open.pop() != c) return false;
+        if (c == '(') {
+            open.push(')');  // the closer we expect
+        } else if (c == '[') {
+            open.push(']');
+        } else if (c == '{') {
+            open.push('}');
+        } else if (open.isEmpty() || open.pop() != c) {
+            return false;
+        }
     }
     return open.isEmpty();
 }
@@ -439,7 +457,7 @@ func isBalanced(s string) bool {
 ```python
 def is_balanced(s):
     closer = {"(": ")", "[": "]", "{": "}"}
-    expected = []                          # the closers we expect
+    expected = []  # the closers we expect
     for c in s:
         if c in closer:
             expected.append(closer[c])
@@ -468,7 +486,7 @@ For example, the temperatures in Delhi are `41, 39, 40, 43, 38`. For each day, w
 static int[] nextWarmer(int[] temps) {
     int[] answer = new int[temps.length];
     Arrays.fill(answer, -1);
-    Deque<Integer> waiting = new ArrayDeque<>(); // days with no answer yet
+    Deque<Integer> waiting = new ArrayDeque<>();  // days with no answer yet
     for (int i = 0; i < temps.length; i++) {
         while (!waiting.isEmpty() && temps[waiting.peek()] < temps[i]) {
             answer[waiting.pop()] = temps[i];
@@ -498,7 +516,7 @@ func nextWarmer(temps []int) []int {
 ```python
 def next_warmer(temps):
     answer = [-1] * len(temps)
-    waiting = []                           # days with no answer yet
+    waiting = []  # days with no answer yet
     for i, t in enumerate(temps):
         while waiting and temps[waiting[-1]] < t:
             answer[waiting.pop()] = t
@@ -523,12 +541,15 @@ For example, order times are sorted, and we must find the first order at or afte
 **Why we need it.** Checking one by one takes O(n). Binary search takes O(log n), so about 20 steps are enough for 10,00,000 values.
 
 ```java
-static int firstAtLeast(int[] a, int target) {   // a is sorted
+static int firstAtLeast(int[] a, int target) {  // a is sorted
     int low = 0, high = a.length;
     while (low < high) {
         int mid = low + (high - low) / 2;
-        if (a[mid] < target) low = mid + 1;
-        else high = mid;
+        if (a[mid] < target) {
+            low = mid + 1;
+        } else {
+            high = mid;
+        }
     }
     return low;
 }
@@ -550,7 +571,7 @@ func firstAtLeast(a []int, target int) int { // a is sorted
 ```
 
 ```python
-def first_at_least(a, target):             # a is sorted
+def first_at_least(a, target):  # a is sorted
     low, high = 0, len(a)
     while low < high:
         mid = (low + high) // 2
@@ -561,6 +582,8 @@ def first_at_least(a, target):             # a is sorted
     return low
 ```
 
+<div style="break-inside: avoid">
+
 **Binary search can also work on the answer.** Suppose a truck must carry parcels in their given order within 5 days, and we need its smallest capacity. If one capacity works, every bigger capacity also works. So we search between the smallest and largest possible capacity.
 
 The signals are "the smallest value that works" and "make the largest part as small as possible".
@@ -568,16 +591,22 @@ The signals are "the smallest value that works" and "make the largest part as sm
 ```java
 static int smallestTruck(int[] parcels, int days) {
     int low = Arrays.stream(parcels).max().orElse(0);  // heaviest parcel
-    int high = Arrays.stream(parcels).sum();     // everything in one day
+    int high = Arrays.stream(parcels).sum();  // everything in one day
     while (low < high) {
         int capacity = low + (high - low) / 2;
         int used = 1, load = 0;
         for (int p : parcels) {
-            if (load + p > capacity) { used++; load = 0; }
+            if (load + p > capacity) {
+                used++;
+                load = 0;
+            }
             load += p;
         }
-        if (used <= days) high = capacity;       // it works, try smaller
-        else low = capacity + 1;                 // it fails, go bigger
+        if (used <= days) {
+            high = capacity;  // it works, try smaller
+        } else {
+            low = capacity + 1;  // it fails, go bigger
+        }
     }
     return low;
 }
@@ -611,8 +640,8 @@ func smallestTruck(parcels []int, days int) int {
 
 ```python
 def smallest_truck(parcels, days):
-    low = max(parcels)                     # heaviest parcel
-    high = sum(parcels)                    # everything in one day
+    low = max(parcels)  # heaviest parcel
+    high = sum(parcels)  # everything in one day
     while low < high:
         capacity = (low + high) // 2
         used, load = 1, 0
@@ -621,13 +650,15 @@ def smallest_truck(parcels, days):
                 used, load = used + 1, 0
             load += p
         if used <= days:
-            high = capacity                # it works, try smaller
+            high = capacity  # it works, try smaller
         else:
-            low = capacity + 1             # it fails, go bigger
+            low = capacity + 1  # it fails, go bigger
     return low
 ```
 
 **It does not fit** when the data is not sorted and there is no rule that changes from "no" to "yes" only once.
+
+</div>
 
 </div>
 
@@ -648,7 +679,9 @@ static int kthLargest(int[] a, int k) {
     PriorityQueue<Integer> largest = new PriorityQueue<>();  // smallest on top
     for (int x : a) {
         largest.add(x);
-        if (largest.size() > k) largest.poll();  // keep only k values
+        if (largest.size() > k) {
+            largest.poll();  // keep only k values
+        }
     }
     return largest.peek();
 }
@@ -685,11 +718,11 @@ func kthLargest(a []int, k int) int {
 import heapq
 
 def kth_largest(a, k):
-    largest = []                           # smallest on top
+    largest = []  # smallest on top
     for x in a:
         heapq.heappush(largest, x)
         if len(largest) > k:
-            heapq.heappop(largest)         # keep only k values
+            heapq.heappop(largest)  # keep only k values
     return largest[0]
 ```
 
@@ -717,8 +750,11 @@ static int[][] mergeMeetings(int[][] meetings) {
     List<int[]> merged = new ArrayList<>();
     for (int[] m : meetings) {
         int[] last = merged.isEmpty() ? null : merged.get(merged.size() - 1);
-        if (last != null && m[0] <= last[1]) last[1] = Math.max(last[1], m[1]);
-        else merged.add(new int[] {m[0], m[1]});
+        if (last != null && m[0] <= last[1]) {
+            last[1] = Math.max(last[1], m[1]);
+        } else {
+            merged.add(new int[] {m[0], m[1]});
+        }
     }
     return merged.toArray(new int[0][]);
 }
@@ -745,7 +781,7 @@ func mergeMeetings(meetings [][]int) [][]int {
 ```python
 def merge_meetings(meetings):
     merged = []
-    for start, end in sorted(meetings):    # by start
+    for start, end in sorted(meetings):  # by start
         if merged and start <= merged[-1][1]:
             merged[-1][1] = max(merged[-1][1], end)
         else:
@@ -776,11 +812,15 @@ static int fewestStops(Map<String, List<String>> metro, String from, String to) 
     Queue<String> queue = new ArrayDeque<>(List.of(from));
     Set<String> visited = new HashSet<>(List.of(from));
     for (int stops = 0; !queue.isEmpty(); stops++) {
-        for (int n = queue.size(); n > 0; n--) { // one level at a time
+        for (int n = queue.size(); n > 0; n--) {  // one level at a time
             String station = queue.poll();
-            if (station.equals(to)) return stops;
+            if (station.equals(to)) {
+                return stops;
+            }
             for (String next : metro.getOrDefault(station, List.of())) {
-                if (visited.add(next)) queue.add(next);
+                if (visited.add(next)) {
+                    queue.add(next);
+                }
             }
         }
     }
@@ -819,7 +859,7 @@ def fewest_stops(metro, start, target):
     visited = {start}
     stops = 0
     while queue:
-        for _ in range(len(queue)):        # one level at a time
+        for _ in range(len(queue)):  # one level at a time
             station = queue.popleft()
             if station == target:
                 return stops
@@ -862,9 +902,13 @@ static int countIslands(char[][] grid) {
 }
 
 static void sink(char[][] grid, int r, int c) {
-    if (r < 0 || c < 0 || r >= grid.length || c >= grid[0].length) return;
-    if (grid[r][c] != '1') return;
-    grid[r][c] = '0';                            // mark as visited
+    if (r < 0 || c < 0 || r >= grid.length || c >= grid[0].length) {
+        return;
+    }
+    if (grid[r][c] != '1') {
+        return;
+    }
+    grid[r][c] = '0';  // mark as visited
     sink(grid, r + 1, c);
     sink(grid, r - 1, c);
     sink(grid, r, c + 1);
@@ -908,7 +952,7 @@ def count_islands(grid):
             return
         if grid[r][c] != "1":
             return
-        grid[r][c] = "0"                   # mark as visited
+        grid[r][c] = "0"  # mark as visited
         sink(r + 1, c)
         sink(r - 1, c)
         sink(r, c + 1)
@@ -942,7 +986,9 @@ For example, in a college, course 0 must be done before course 1, and course 1 b
 ```java
 static List<Integer> courseOrder(int courses, int[][] before) {  // {a, b}: a first
     List<List<Integer>> next = new ArrayList<>();
-    for (int i = 0; i < courses; i++) next.add(new ArrayList<>());
+    for (int i = 0; i < courses; i++) {
+        next.add(new ArrayList<>());
+    }
     int[] waitingFor = new int[courses];
     for (int[] rule : before) {
         next.get(rule[0]).add(rule[1]);
@@ -950,14 +996,18 @@ static List<Integer> courseOrder(int courses, int[][] before) {  // {a, b}: a fi
     }
     Queue<Integer> ready = new ArrayDeque<>();
     for (int i = 0; i < courses; i++) {
-        if (waitingFor[i] == 0) ready.add(i);
+        if (waitingFor[i] == 0) {
+            ready.add(i);
+        }
     }
     List<Integer> order = new ArrayList<>();
     while (!ready.isEmpty()) {
         int course = ready.poll();
         order.add(course);
         for (int later : next.get(course)) {
-            if (--waitingFor[later] == 0) ready.add(later);
+            if (--waitingFor[later] == 0) {
+                ready.add(later);
+            }
         }
     }
     return order.size() == courses ? order : List.of();  // empty means a cycle
@@ -994,19 +1044,19 @@ func courseOrder(courses int, before [][]int) []int { // {a, b}: a first
 ```
 
 ```python
-def course_order(courses, before):         # [a, b]: a first
+def course_order(courses, before):  # [a, b]: a first
     later = [[] for _ in range(courses)]
     waiting_for = [0] * courses
     for a, b in before:
         later[a].append(b)
         waiting_for[b] += 1
     order = [i for i in range(courses) if waiting_for[i] == 0]
-    for course in order:                   # the list grows as we read it
+    for course in order:  # the list grows as we read it
         for nxt in later[course]:
             waiting_for[nxt] -= 1
             if waiting_for[nxt] == 0:
                 order.append(nxt)
-    return order if len(order) == courses else []   # empty means a cycle
+    return order if len(order) == courses else []  # empty means a cycle
 ```
 
 **It does not fit** when the links have no direction, such as friendships.
@@ -1028,12 +1078,14 @@ For example, five people have the friendships 0-1, 1-2 and 3-4, and there are 2 
 ```java
 static int countGroups(int people, int[][] friendships) {
     int[] parent = new int[people];
-    for (int i = 0; i < people; i++) parent[i] = i;
+    for (int i = 0; i < people; i++) {
+        parent[i] = i;
+    }
     int groups = people;
     for (int[] f : friendships) {
         int a = find(parent, f[0]), b = find(parent, f[1]);
         if (a != b) {
-            parent[a] = b;                       // join the two groups
+            parent[a] = b;  // join the two groups
             groups--;
         }
     }
@@ -1042,7 +1094,7 @@ static int countGroups(int people, int[][] friendships) {
 
 static int find(int[] parent, int x) {
     while (parent[x] != x) {
-        parent[x] = parent[parent[x]];           // shorten the path
+        parent[x] = parent[parent[x]];  // shorten the path
         x = parent[x];
     }
     return x;
@@ -1089,7 +1141,7 @@ def count_groups(people, friendships):
     for a, b in friendships:
         root_a, root_b = find(a), find(b)
         if root_a != root_b:
-            parent[root_a] = root_b        # join the two groups
+            parent[root_a] = root_b  # join the two groups
             groups -= 1
     return groups
 ```
@@ -1113,7 +1165,7 @@ For example, we store `chennai`, `chandigarh` and `kanpur`, and 2 of these city 
 ```java
 static class Trie {
     private final Map<Character, Trie> children = new HashMap<>();
-    private int words;                           // words through here
+    private int words;  // words through here
 
     void add(String word) {
         Trie node = this;
@@ -1127,7 +1179,9 @@ static class Trie {
         Trie node = this;
         for (char c : prefix.toCharArray()) {
             node = node.children.get(c);
-            if (node == null) return 0;
+            if (node == null) {
+                return 0;
+            }
         }
         return node.words;
     }
@@ -1170,7 +1224,7 @@ func (t *Trie) CountStartingWith(prefix string) int {
 class Trie:
     def __init__(self):
         self.children = {}
-        self.words = 0                     # words through here
+        self.words = 0  # words through here
 
     def add(self, word):
         node = self
@@ -1212,12 +1266,17 @@ static List<List<Integer>> combinations(int[] a, int target) {  // positive numb
 
 static void choose(int[] a, int start, int left, List<Integer> picked,
                    List<List<Integer>> found) {
-    if (left == 0) { found.add(new ArrayList<>(picked)); return; }
+    if (left == 0) {
+        found.add(new ArrayList<>(picked));
+        return;
+    }
     for (int i = start; i < a.length; i++) {
-        if (a[i] > left) continue;
-        picked.add(a[i]);                        // choose
+        if (a[i] > left) {
+            continue;
+        }
+        picked.add(a[i]);  // choose
         choose(a, i + 1, left - a[i], picked, found);  // explore
-        picked.remove(picked.size() - 1);        // undo
+        picked.remove(picked.size() - 1);  // undo
     }
 }
 ```
@@ -1249,7 +1308,7 @@ func combinations(a []int, target int) [][]int { // positive numbers
 ```
 
 ```python
-def combinations(a, target):               # positive numbers
+def combinations(a, target):  # positive numbers
     found, picked = [], []
 
     def choose(start, left):
@@ -1259,9 +1318,9 @@ def combinations(a, target):               # positive numbers
         for i in range(start, len(a)):
             if a[i] > left:
                 continue
-            picked.append(a[i])            # choose
-            choose(i + 1, left - a[i])     # explore
-            picked.pop()                   # undo
+            picked.append(a[i])  # choose
+            choose(i + 1, left - a[i])  # explore
+            picked.pop()  # undo
 
     choose(0, target)
     return found
@@ -1287,7 +1346,9 @@ For example, in the list `2, 3, 1, 1, 4`, each number is the longest jump from t
 static boolean canReachEnd(int[] jumps) {
     int furthest = 0;
     for (int i = 0; i < jumps.length; i++) {
-        if (i > furthest) return false;          // we cannot even get here
+        if (i > furthest) {
+            return false;  // we cannot even get here
+        }
         furthest = Math.max(furthest, i + jumps[i]);
     }
     return true;
@@ -1312,7 +1373,7 @@ def can_reach_end(jumps):
     furthest = 0
     for i, jump in enumerate(jumps):
         if i > furthest:
-            return False                   # we cannot even get here
+            return False  # we cannot even get here
         furthest = max(furthest, i + jump)
     return True
 ```
@@ -1336,11 +1397,13 @@ For example, we have coins of 1, 3 and 4, and we must make 6 with the fewest coi
 ```java
 static int fewestCoins(int[] coins, int amount) {
     int[] best = new int[amount + 1];
-    Arrays.fill(best, amount + 1);               // means "not possible"
+    Arrays.fill(best, amount + 1);  // means "not possible"
     best[0] = 0;
     for (int sum = 1; sum <= amount; sum++) {
         for (int coin : coins) {
-            if (coin <= sum) best[sum] = Math.min(best[sum], best[sum - coin] + 1);
+            if (coin <= sum) {
+                best[sum] = Math.min(best[sum], best[sum - coin] + 1);
+            }
         }
     }
     return best[amount] > amount ? -1 : best[amount];
@@ -1367,7 +1430,7 @@ func fewestCoins(coins []int, amount int) int {
 
 ```python
 def fewest_coins(coins, amount):
-    best = [0] + [amount + 1] * amount     # amount + 1 means "not possible"
+    best = [0] + [amount + 1] * amount  # amount + 1 means "not possible"
     for total in range(1, amount + 1):
         for coin in coins:
             if coin <= total:
@@ -1392,9 +1455,11 @@ For example, in `4, 7, 9, 4, 9`, every number appears twice except one, and we m
 **Why we need it.** A hash map also works, but it takes extra memory. XOR (Exclusive OR) of two equal numbers is 0, so all pairs cancel out.
 
 ```java
-static int onlyOnce(int[] a) {                   // others appear twice
+static int onlyOnce(int[] a) {  // others appear twice
     int result = 0;
-    for (int x : a) result ^= x;                 // equal numbers cancel out
+    for (int x : a) {
+        result ^= x;  // equal numbers cancel out
+    }
     return result;
 }
 ```
@@ -1410,10 +1475,10 @@ func onlyOnce(a []int) int { // others appear twice
 ```
 
 ```python
-def only_once(a):                          # others appear twice
+def only_once(a):  # others appear twice
     result = 0
     for x in a:
-        result ^= x                        # equal numbers cancel out
+        result ^= x  # equal numbers cancel out
     return result
 ```
 

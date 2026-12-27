@@ -188,7 +188,9 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     <span class="hljs-type">Map</span>&lt;Integer, Integer&gt; <span class="hljs-variable">seen</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();  <span class="hljs-comment">// value -&gt; index</span>
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; a.length; i++) {
         <span class="hljs-type">Integer</span> <span class="hljs-variable">j</span> <span class="hljs-operator">=</span> seen.get(target - a[i]);
-        <span class="hljs-keyword">if</span> (j != <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {j, i};
+        <span class="hljs-keyword">if</span> (j != <span class="hljs-literal">null</span>) {
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {j, i};
+        }
         seen.put(a[i], i);
     }
     <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[<span class="hljs-number">0</span>];
@@ -204,7 +206,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	<span class="hljs-keyword">return</span> []<span class="hljs-type">int</span>{}
 }</code></pre>
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">two_sum</span>(<span class="hljs-params">a, target</span>):
-    seen = {}                              <span class="hljs-comment"># value -&gt; index</span>
+    seen = {}  <span class="hljs-comment"># value -&gt; index</span>
     <span class="hljs-keyword">for</span> i, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(a):
         <span class="hljs-keyword">if</span> target - x <span class="hljs-keyword">in</span> seen:
             <span class="hljs-keyword">return</span> [seen[target - x], i]
@@ -241,7 +243,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	<span class="hljs-keyword">return</span> count
 }</code></pre>
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_subarrays</span>(<span class="hljs-params">a, k</span>):
-    seen = {<span class="hljs-number">0</span>: <span class="hljs-number">1</span>}                          <span class="hljs-comment"># prefix sum -&gt; times seen</span>
+    seen = {<span class="hljs-number">0</span>: <span class="hljs-number">1</span>}  <span class="hljs-comment"># prefix sum -&gt; times seen</span>
     total = count = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
         total += x
@@ -260,9 +262,14 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     <span class="hljs-type">int</span> <span class="hljs-variable">left</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, right = a.length - <span class="hljs-number">1</span>;
     <span class="hljs-keyword">while</span> (left &lt; right) {
         <span class="hljs-type">int</span> <span class="hljs-variable">sum</span> <span class="hljs-operator">=</span> a[left] + a[right];
-        <span class="hljs-keyword">if</span> (sum == target) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {left, right};
-        <span class="hljs-keyword">if</span> (sum &lt; target) left++;
-        <span class="hljs-keyword">else</span> right--;
+        <span class="hljs-keyword">if</span> (sum == target) {
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {left, right};
+        }
+        <span class="hljs-keyword">if</span> (sum &lt; target) {
+            left++;
+        } <span class="hljs-keyword">else</span> {
+            right--;
+        }
     }
     <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[<span class="hljs-number">0</span>];
 }</code></pre>
@@ -300,11 +307,13 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <p><strong>Why we need it.</strong> Checking every part takes O(n²) or more. With a window, we add the new item at the right and remove items from the left until the rule is true again. Each item enters once and leaves once, so the time is O(n).</p>
 <div class="code">
 <div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
-<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">longestWithin</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> limit)</span> {   <span class="hljs-comment">// all numbers are positive</span>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">longestWithin</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> limit)</span> {  <span class="hljs-comment">// all numbers are positive</span>
     <span class="hljs-type">int</span> <span class="hljs-variable">left</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, sum = <span class="hljs-number">0</span>, best = <span class="hljs-number">0</span>;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">right</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; right &lt; a.length; right++) {
-        sum += a[right];                         <span class="hljs-comment">// grow the window</span>
-        <span class="hljs-keyword">while</span> (sum &gt; limit) sum -= a[left++];    <span class="hljs-comment">// shrink it until it is valid</span>
+        sum += a[right];  <span class="hljs-comment">// grow the window</span>
+        <span class="hljs-keyword">while</span> (sum &gt; limit) {
+            sum -= a[left++];  <span class="hljs-comment">// shrink it until it is valid</span>
+        }
         best = Math.max(best, right - left + <span class="hljs-number">1</span>);
     }
     <span class="hljs-keyword">return</span> best;
@@ -312,7 +321,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">longestWithin</span><span class="hljs-params">(a []<span class="hljs-type">int</span>, limit <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> { <span class="hljs-comment">// all numbers are positive</span>
 	left, sum, best := <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
 	<span class="hljs-keyword">for</span> right, x := <span class="hljs-keyword">range</span> a {
-		sum += x <span class="hljs-comment">// grow the window</span>
+		sum += x          <span class="hljs-comment">// grow the window</span>
 		<span class="hljs-keyword">for</span> sum &gt; limit { <span class="hljs-comment">// shrink it until it is valid</span>
 			sum -= a[left]
 			left++
@@ -321,11 +330,11 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	}
 	<span class="hljs-keyword">return</span> best
 }</code></pre>
-<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_within</span>(<span class="hljs-params">a, limit</span>):              <span class="hljs-comment"># all numbers are positive</span>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_within</span>(<span class="hljs-params">a, limit</span>):  <span class="hljs-comment"># all numbers are positive</span>
     left = total = best = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(a):
-        total += x                         <span class="hljs-comment"># grow the window</span>
-        <span class="hljs-keyword">while</span> total &gt; limit:               <span class="hljs-comment"># shrink it until it is valid</span>
+        total += x  <span class="hljs-comment"># grow the window</span>
+        <span class="hljs-keyword">while</span> total &gt; limit:  <span class="hljs-comment"># shrink it until it is valid</span>
             total -= a[left]
             left += <span class="hljs-number">1</span>
         best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>)
@@ -341,15 +350,19 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Node</span> {
     <span class="hljs-type">int</span> value;
     Node next;
-    Node(<span class="hljs-type">int</span> value) { <span class="hljs-built_in">this</span>.value = value; }
+    Node(<span class="hljs-type">int</span> value) {
+        <span class="hljs-built_in">this</span>.value = value;
+    }
 }
 
 <span class="hljs-keyword">static</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">hasCycle</span><span class="hljs-params">(Node head)</span> {
     <span class="hljs-type">Node</span> <span class="hljs-variable">slow</span> <span class="hljs-operator">=</span> head, fast = head;
     <span class="hljs-keyword">while</span> (fast != <span class="hljs-literal">null</span> &amp;&amp; fast.next != <span class="hljs-literal">null</span>) {
-        slow = slow.next;                        <span class="hljs-comment">// one step</span>
-        fast = fast.next.next;                   <span class="hljs-comment">// two steps</span>
-        <span class="hljs-keyword">if</span> (slow == fast) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        slow = slow.next;  <span class="hljs-comment">// one step</span>
+        fast = fast.next.next;  <span class="hljs-comment">// two steps</span>
+        <span class="hljs-keyword">if</span> (slow == fast) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
     }
     <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }</code></pre>
@@ -377,8 +390,8 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">has_cycle</span>(<span class="hljs-params">head</span>):
     slow = fast = head
     <span class="hljs-keyword">while</span> fast <span class="hljs-keyword">and</span> fast.<span class="hljs-property">next</span>:
-        slow = slow.<span class="hljs-property">next</span>                   <span class="hljs-comment"># one step</span>
-        fast = fast.<span class="hljs-property">next</span>.<span class="hljs-property">next</span>              <span class="hljs-comment"># two steps</span>
+        slow = slow.<span class="hljs-property">next</span>  <span class="hljs-comment"># one step</span>
+        fast = fast.<span class="hljs-property">next</span>.<span class="hljs-property">next</span>  <span class="hljs-comment"># two steps</span>
         <span class="hljs-keyword">if</span> slow <span class="hljs-keyword">is</span> fast:
             <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
     <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span></code></pre>
@@ -393,8 +406,8 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">Node</span> <span class="hljs-title function_">reverse</span><span class="hljs-params">(Node head)</span> {
     <span class="hljs-type">Node</span> <span class="hljs-variable">previous</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;
     <span class="hljs-keyword">while</span> (head != <span class="hljs-literal">null</span>) {
-        <span class="hljs-type">Node</span> <span class="hljs-variable">next</span> <span class="hljs-operator">=</span> head.next;                   <span class="hljs-comment">// save the rest first</span>
-        head.next = previous;                    <span class="hljs-comment">// turn the link around</span>
+        <span class="hljs-type">Node</span> <span class="hljs-variable">next</span> <span class="hljs-operator">=</span> head.next;  <span class="hljs-comment">// save the rest first</span>
+        head.next = previous;  <span class="hljs-comment">// turn the link around</span>
         previous = head;
         head = next;
     }
@@ -413,8 +426,8 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">reverse</span>(<span class="hljs-params">head</span>):
     previous = <span class="hljs-literal">None</span>
     <span class="hljs-keyword">while</span> head:
-        rest = head.<span class="hljs-property">next</span>                   <span class="hljs-comment"># save the rest first</span>
-        head.<span class="hljs-property">next</span> = previous               <span class="hljs-comment"># turn the link around</span>
+        rest = head.<span class="hljs-property">next</span>  <span class="hljs-comment"># save the rest first</span>
+        head.<span class="hljs-property">next</span> = previous  <span class="hljs-comment"># turn the link around</span>
         previous = head
         head = rest
     <span class="hljs-keyword">return</span> previous</code></pre>
@@ -429,10 +442,15 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">isBalanced</span><span class="hljs-params">(String s)</span> {
     <span class="hljs-type">Deque</span>&lt;Character&gt; <span class="hljs-variable">open</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;();
     <span class="hljs-keyword">for</span> (<span class="hljs-type">char</span> c : s.toCharArray()) {
-        <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;(&#x27;</span>) open.push(<span class="hljs-string">&#x27;)&#x27;</span>);            <span class="hljs-comment">// the closer we expect</span>
-        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;[&#x27;</span>) open.push(<span class="hljs-string">&#x27;]&#x27;</span>);
-        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;{&#x27;</span>) open.push(<span class="hljs-string">&#x27;}&#x27;</span>);
-        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (open.isEmpty() || open.pop() != c) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;(&#x27;</span>) {
+            open.push(<span class="hljs-string">&#x27;)&#x27;</span>);  <span class="hljs-comment">// the closer we expect</span>
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;[&#x27;</span>) {
+            open.push(<span class="hljs-string">&#x27;]&#x27;</span>);
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;{&#x27;</span>) {
+            open.push(<span class="hljs-string">&#x27;}&#x27;</span>);
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (open.isEmpty() || open.pop() != c) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        }
     }
     <span class="hljs-keyword">return</span> open.isEmpty();
 }</code></pre>
@@ -452,7 +470,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 }</code></pre>
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">is_balanced</span>(<span class="hljs-params">s</span>):
     closer = {<span class="hljs-string">&quot;(&quot;</span>: <span class="hljs-string">&quot;)&quot;</span>, <span class="hljs-string">&quot;[&quot;</span>: <span class="hljs-string">&quot;]&quot;</span>, <span class="hljs-string">&quot;{&quot;</span>: <span class="hljs-string">&quot;}&quot;</span>}
-    expected = []                          <span class="hljs-comment"># the closers we expect</span>
+    expected = []  <span class="hljs-comment"># the closers we expect</span>
     <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> s:
         <span class="hljs-keyword">if</span> c <span class="hljs-keyword">in</span> closer:
             expected.<span class="hljs-title function_ invoke__">append</span>(closer[c])
@@ -470,7 +488,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span>[] <span class="hljs-title function_">nextWarmer</span><span class="hljs-params">(<span class="hljs-type">int</span>[] temps)</span> {
     <span class="hljs-type">int</span>[] <span class="hljs-variable">answer</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[temps.length];
     Arrays.fill(answer, -<span class="hljs-number">1</span>);
-    <span class="hljs-type">Deque</span>&lt;Integer&gt; <span class="hljs-variable">waiting</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;(); <span class="hljs-comment">// days with no answer yet</span>
+    <span class="hljs-type">Deque</span>&lt;Integer&gt; <span class="hljs-variable">waiting</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;();  <span class="hljs-comment">// days with no answer yet</span>
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; temps.length; i++) {
         <span class="hljs-keyword">while</span> (!waiting.isEmpty() &amp;&amp; temps[waiting.peek()] &lt; temps[i]) {
             answer[waiting.pop()] = temps[i];
@@ -494,7 +512,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 }</code></pre>
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">next_warmer</span>(<span class="hljs-params">temps</span>):
     answer = [-<span class="hljs-number">1</span>] * <span class="hljs-built_in">len</span>(temps)
-    waiting = []                           <span class="hljs-comment"># days with no answer yet</span>
+    waiting = []  <span class="hljs-comment"># days with no answer yet</span>
     <span class="hljs-keyword">for</span> i, t <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(temps):
         <span class="hljs-keyword">while</span> waiting <span class="hljs-keyword">and</span> temps[waiting[-<span class="hljs-number">1</span>]] &lt; t:
             answer[waiting.<span class="hljs-title function_ invoke__">pop</span>()] = t
@@ -508,12 +526,15 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <p><strong>Why we need it.</strong> Checking one by one takes O(n). Binary search takes O(log n), so about 20 steps are enough for 10,00,000 values.</p>
 <div class="code">
 <div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
-<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">firstAtLeast</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> target)</span> {   <span class="hljs-comment">// a is sorted</span>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">firstAtLeast</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> target)</span> {  <span class="hljs-comment">// a is sorted</span>
     <span class="hljs-type">int</span> <span class="hljs-variable">low</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, high = a.length;
     <span class="hljs-keyword">while</span> (low &lt; high) {
         <span class="hljs-type">int</span> <span class="hljs-variable">mid</span> <span class="hljs-operator">=</span> low + (high - low) / <span class="hljs-number">2</span>;
-        <span class="hljs-keyword">if</span> (a[mid] &lt; target) low = mid + <span class="hljs-number">1</span>;
-        <span class="hljs-keyword">else</span> high = mid;
+        <span class="hljs-keyword">if</span> (a[mid] &lt; target) {
+            low = mid + <span class="hljs-number">1</span>;
+        } <span class="hljs-keyword">else</span> {
+            high = mid;
+        }
     }
     <span class="hljs-keyword">return</span> low;
 }</code></pre>
@@ -529,7 +550,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	}
 	<span class="hljs-keyword">return</span> low
 }</code></pre>
-<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">first_at_least</span>(<span class="hljs-params">a, target</span>):             <span class="hljs-comment"># a is sorted</span>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">first_at_least</span>(<span class="hljs-params">a, target</span>):  <span class="hljs-comment"># a is sorted</span>
     low, high = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(a)
     <span class="hljs-keyword">while</span> low &lt; high:
         mid = (low + high) // <span class="hljs-number">2</span>
@@ -538,22 +559,28 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
         <span class="hljs-keyword">else</span>:
             high = mid
     <span class="hljs-keyword">return</span> low</code></pre>
-</div><p><strong>Binary search can also work on the answer.</strong> Suppose a truck must carry parcels in their given order within 5 days, and we need its smallest capacity. If one capacity works, every bigger capacity also works. So we search between the smallest and largest possible capacity.</p>
+</div><div><p><strong>Binary search can also work on the answer.</strong> Suppose a truck must carry parcels in their given order within 5 days, and we need its smallest capacity. If one capacity works, every bigger capacity also works. So we search between the smallest and largest possible capacity.</p>
 <p>The signals are &quot;the smallest value that works&quot; and &quot;make the largest part as small as possible&quot;.</p>
 <div class="code">
 <div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">smallestTruck</span><span class="hljs-params">(<span class="hljs-type">int</span>[] parcels, <span class="hljs-type">int</span> days)</span> {
     <span class="hljs-type">int</span> <span class="hljs-variable">low</span> <span class="hljs-operator">=</span> Arrays.stream(parcels).max().orElse(<span class="hljs-number">0</span>);  <span class="hljs-comment">// heaviest parcel</span>
-    <span class="hljs-type">int</span> <span class="hljs-variable">high</span> <span class="hljs-operator">=</span> Arrays.stream(parcels).sum();     <span class="hljs-comment">// everything in one day</span>
+    <span class="hljs-type">int</span> <span class="hljs-variable">high</span> <span class="hljs-operator">=</span> Arrays.stream(parcels).sum();  <span class="hljs-comment">// everything in one day</span>
     <span class="hljs-keyword">while</span> (low &lt; high) {
         <span class="hljs-type">int</span> <span class="hljs-variable">capacity</span> <span class="hljs-operator">=</span> low + (high - low) / <span class="hljs-number">2</span>;
         <span class="hljs-type">int</span> <span class="hljs-variable">used</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>, load = <span class="hljs-number">0</span>;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p : parcels) {
-            <span class="hljs-keyword">if</span> (load + p &gt; capacity) { used++; load = <span class="hljs-number">0</span>; }
+            <span class="hljs-keyword">if</span> (load + p &gt; capacity) {
+                used++;
+                load = <span class="hljs-number">0</span>;
+            }
             load += p;
         }
-        <span class="hljs-keyword">if</span> (used &lt;= days) high = capacity;       <span class="hljs-comment">// it works, try smaller</span>
-        <span class="hljs-keyword">else</span> low = capacity + <span class="hljs-number">1</span>;                 <span class="hljs-comment">// it fails, go bigger</span>
+        <span class="hljs-keyword">if</span> (used &lt;= days) {
+            high = capacity;  <span class="hljs-comment">// it works, try smaller</span>
+        } <span class="hljs-keyword">else</span> {
+            low = capacity + <span class="hljs-number">1</span>;  <span class="hljs-comment">// it fails, go bigger</span>
+        }
     }
     <span class="hljs-keyword">return</span> low;
 }</code></pre>
@@ -581,8 +608,8 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	<span class="hljs-keyword">return</span> low
 }</code></pre>
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">smallest_truck</span>(<span class="hljs-params">parcels, days</span>):
-    low = <span class="hljs-built_in">max</span>(parcels)                     <span class="hljs-comment"># heaviest parcel</span>
-    high = <span class="hljs-built_in">sum</span>(parcels)                    <span class="hljs-comment"># everything in one day</span>
+    low = <span class="hljs-built_in">max</span>(parcels)  <span class="hljs-comment"># heaviest parcel</span>
+    high = <span class="hljs-built_in">sum</span>(parcels)  <span class="hljs-comment"># everything in one day</span>
     <span class="hljs-keyword">while</span> low &lt; high:
         capacity = (low + high) // <span class="hljs-number">2</span>
         used, load = <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
@@ -591,12 +618,12 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
                 used, load = used + <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
             load += p
         <span class="hljs-keyword">if</span> used &lt;= days:
-            high = capacity                <span class="hljs-comment"># it works, try smaller</span>
+            high = capacity  <span class="hljs-comment"># it works, try smaller</span>
         <span class="hljs-keyword">else</span>:
-            low = capacity + <span class="hljs-number">1</span>             <span class="hljs-comment"># it fails, go bigger</span>
+            low = capacity + <span class="hljs-number">1</span>  <span class="hljs-comment"># it fails, go bigger</span>
     <span class="hljs-keyword">return</span> low</code></pre>
 </div><p><strong>It does not fit</strong> when the data is not sorted and there is no rule that changes from &quot;no&quot; to &quot;yes&quot; only once.</p>
-</div><div><h2 id="10-heap">10. Heap</h2>
+</div></div><div><h2 id="10-heap">10. Heap</h2>
 <p>A <strong>heap</strong> is a structure that always gives us the smallest item, or the largest item, quickly. In Java it is the <code>PriorityQueue</code>, in Go we use <code>container/heap</code>, and in Python we use <code>heapq</code>.</p>
 <p>For example, a game in Bengaluru has the scores <code>50, 90, 70, 60, 80</code>, and the second highest score is 80.</p>
 <p><strong>Signals.</strong> The problem asks for the top k, the k-th largest or the closest k items. It also appears when we merge many sorted lists, or keep taking the smallest item while new items arrive.</p>
@@ -607,7 +634,9 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     <span class="hljs-type">PriorityQueue</span>&lt;Integer&gt; <span class="hljs-variable">largest</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">PriorityQueue</span>&lt;&gt;();  <span class="hljs-comment">// smallest on top</span>
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : a) {
         largest.add(x);
-        <span class="hljs-keyword">if</span> (largest.size() &gt; k) largest.poll();  <span class="hljs-comment">// keep only k values</span>
+        <span class="hljs-keyword">if</span> (largest.size() &gt; k) {
+            largest.poll();  <span class="hljs-comment">// keep only k values</span>
+        }
     }
     <span class="hljs-keyword">return</span> largest.peek();
 }</code></pre>
@@ -638,11 +667,11 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">import</span> heapq
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">kth_largest</span>(<span class="hljs-params">a, k</span>):
-    largest = []                           <span class="hljs-comment"># smallest on top</span>
+    largest = []  <span class="hljs-comment"># smallest on top</span>
     <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
         heapq.<span class="hljs-title function_ invoke__">heappush</span>(largest, x)
         <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(largest) &gt; k:
-            heapq.<span class="hljs-title function_ invoke__">heappop</span>(largest)         <span class="hljs-comment"># keep only k values</span>
+            heapq.<span class="hljs-title function_ invoke__">heappop</span>(largest)  <span class="hljs-comment"># keep only k values</span>
     <span class="hljs-keyword">return</span> largest[<span class="hljs-number">0</span>]</code></pre>
 </div><p>A shortest path where the steps have different costs also uses a heap. This method is called Dijkstra&#39;s algorithm.</p>
 <p><strong>It does not fit</strong> when we need only the single largest value once. A simple loop is enough.</p>
@@ -658,8 +687,11 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     <span class="hljs-type">List</span>&lt;<span class="hljs-type">int</span>[]&gt; <span class="hljs-variable">merged</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span>[] m : meetings) {
         <span class="hljs-type">int</span>[] <span class="hljs-variable">last</span> <span class="hljs-operator">=</span> merged.isEmpty() ? <span class="hljs-literal">null</span> : merged.get(merged.size() - <span class="hljs-number">1</span>);
-        <span class="hljs-keyword">if</span> (last != <span class="hljs-literal">null</span> &amp;&amp; m[<span class="hljs-number">0</span>] &lt;= last[<span class="hljs-number">1</span>]) last[<span class="hljs-number">1</span>] = Math.max(last[<span class="hljs-number">1</span>], m[<span class="hljs-number">1</span>]);
-        <span class="hljs-keyword">else</span> merged.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {m[<span class="hljs-number">0</span>], m[<span class="hljs-number">1</span>]});
+        <span class="hljs-keyword">if</span> (last != <span class="hljs-literal">null</span> &amp;&amp; m[<span class="hljs-number">0</span>] &lt;= last[<span class="hljs-number">1</span>]) {
+            last[<span class="hljs-number">1</span>] = Math.max(last[<span class="hljs-number">1</span>], m[<span class="hljs-number">1</span>]);
+        } <span class="hljs-keyword">else</span> {
+            merged.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[] {m[<span class="hljs-number">0</span>], m[<span class="hljs-number">1</span>]});
+        }
     }
     <span class="hljs-keyword">return</span> merged.toArray(<span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[<span class="hljs-number">0</span>][]);
 }</code></pre>
@@ -680,7 +712,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 }</code></pre>
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_meetings</span>(<span class="hljs-params">meetings</span>):
     merged = []
-    <span class="hljs-keyword">for</span> start, end <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(meetings):    <span class="hljs-comment"># by start</span>
+    <span class="hljs-keyword">for</span> start, end <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(meetings):  <span class="hljs-comment"># by start</span>
         <span class="hljs-keyword">if</span> merged <span class="hljs-keyword">and</span> start &lt;= merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]:
             merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>] = <span class="hljs-built_in">max</span>(merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>], end)
         <span class="hljs-keyword">else</span>:
@@ -699,11 +731,15 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     <span class="hljs-type">Queue</span>&lt;String&gt; <span class="hljs-variable">queue</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;(List.of(from));
     <span class="hljs-type">Set</span>&lt;String&gt; <span class="hljs-variable">visited</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashSet</span>&lt;&gt;(List.of(from));
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">stops</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; !queue.isEmpty(); stops++) {
-        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">n</span> <span class="hljs-operator">=</span> queue.size(); n &gt; <span class="hljs-number">0</span>; n--) { <span class="hljs-comment">// one level at a time</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">n</span> <span class="hljs-operator">=</span> queue.size(); n &gt; <span class="hljs-number">0</span>; n--) {  <span class="hljs-comment">// one level at a time</span>
             <span class="hljs-type">String</span> <span class="hljs-variable">station</span> <span class="hljs-operator">=</span> queue.poll();
-            <span class="hljs-keyword">if</span> (station.equals(to)) <span class="hljs-keyword">return</span> stops;
+            <span class="hljs-keyword">if</span> (station.equals(to)) {
+                <span class="hljs-keyword">return</span> stops;
+            }
             <span class="hljs-keyword">for</span> (String next : metro.getOrDefault(station, List.of())) {
-                <span class="hljs-keyword">if</span> (visited.add(next)) queue.add(next);
+                <span class="hljs-keyword">if</span> (visited.add(next)) {
+                    queue.add(next);
+                }
             }
         }
     }
@@ -736,7 +772,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     visited = {start}
     stops = <span class="hljs-number">0</span>
     <span class="hljs-keyword">while</span> queue:
-        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(queue)):        <span class="hljs-comment"># one level at a time</span>
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(queue)):  <span class="hljs-comment"># one level at a time</span>
             station = queue.<span class="hljs-title function_ invoke__">popleft</span>()
             <span class="hljs-keyword">if</span> station == target:
                 <span class="hljs-keyword">return</span> stops
@@ -768,9 +804,13 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 }
 
 <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">sink</span><span class="hljs-params">(<span class="hljs-type">char</span>[][] grid, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> c)</span> {
-    <span class="hljs-keyword">if</span> (r &lt; <span class="hljs-number">0</span> || c &lt; <span class="hljs-number">0</span> || r &gt;= grid.length || c &gt;= grid[<span class="hljs-number">0</span>].length) <span class="hljs-keyword">return</span>;
-    <span class="hljs-keyword">if</span> (grid[r][c] != <span class="hljs-string">&#x27;1&#x27;</span>) <span class="hljs-keyword">return</span>;
-    grid[r][c] = <span class="hljs-string">&#x27;0&#x27;</span>;                            <span class="hljs-comment">// mark as visited</span>
+    <span class="hljs-keyword">if</span> (r &lt; <span class="hljs-number">0</span> || c &lt; <span class="hljs-number">0</span> || r &gt;= grid.length || c &gt;= grid[<span class="hljs-number">0</span>].length) {
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-keyword">if</span> (grid[r][c] != <span class="hljs-string">&#x27;1&#x27;</span>) {
+        <span class="hljs-keyword">return</span>;
+    }
+    grid[r][c] = <span class="hljs-string">&#x27;0&#x27;</span>;  <span class="hljs-comment">// mark as visited</span>
     sink(grid, r + <span class="hljs-number">1</span>, c);
     sink(grid, r - <span class="hljs-number">1</span>, c);
     sink(grid, r, c + <span class="hljs-number">1</span>);
@@ -808,7 +848,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
             <span class="hljs-keyword">return</span>
         <span class="hljs-keyword">if</span> grid[r][c] != <span class="hljs-string">&quot;1&quot;</span>:
             <span class="hljs-keyword">return</span>
-        grid[r][c] = <span class="hljs-string">&quot;0&quot;</span>                   <span class="hljs-comment"># mark as visited</span>
+        grid[r][c] = <span class="hljs-string">&quot;0&quot;</span>  <span class="hljs-comment"># mark as visited</span>
         sink(r + <span class="hljs-number">1</span>, c)
         sink(r - <span class="hljs-number">1</span>, c)
         sink(r, c + <span class="hljs-number">1</span>)
@@ -831,7 +871,9 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">List</span>&lt;Integer&gt; <span class="hljs-title function_">courseOrder</span><span class="hljs-params">(<span class="hljs-type">int</span> courses, <span class="hljs-type">int</span>[][] before)</span> {  <span class="hljs-comment">// {a, b}: a first</span>
     <span class="hljs-type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="hljs-variable">next</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; courses; i++) next.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;());
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; courses; i++) {
+        next.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;());
+    }
     <span class="hljs-type">int</span>[] <span class="hljs-variable">waitingFor</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[courses];
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span>[] rule : before) {
         next.get(rule[<span class="hljs-number">0</span>]).add(rule[<span class="hljs-number">1</span>]);
@@ -839,14 +881,18 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     }
     <span class="hljs-type">Queue</span>&lt;Integer&gt; <span class="hljs-variable">ready</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayDeque</span>&lt;&gt;();
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; courses; i++) {
-        <span class="hljs-keyword">if</span> (waitingFor[i] == <span class="hljs-number">0</span>) ready.add(i);
+        <span class="hljs-keyword">if</span> (waitingFor[i] == <span class="hljs-number">0</span>) {
+            ready.add(i);
+        }
     }
     <span class="hljs-type">List</span>&lt;Integer&gt; <span class="hljs-variable">order</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
     <span class="hljs-keyword">while</span> (!ready.isEmpty()) {
         <span class="hljs-type">int</span> <span class="hljs-variable">course</span> <span class="hljs-operator">=</span> ready.poll();
         order.add(course);
         <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> later : next.get(course)) {
-            <span class="hljs-keyword">if</span> (--waitingFor[later] == <span class="hljs-number">0</span>) ready.add(later);
+            <span class="hljs-keyword">if</span> (--waitingFor[later] == <span class="hljs-number">0</span>) {
+                ready.add(later);
+            }
         }
     }
     <span class="hljs-keyword">return</span> order.size() == courses ? order : List.of();  <span class="hljs-comment">// empty means a cycle</span>
@@ -877,19 +923,19 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	}
 	<span class="hljs-keyword">return</span> order
 }</code></pre>
-<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">course_order</span>(<span class="hljs-params">courses, before</span>):         <span class="hljs-comment"># [a, b]: a first</span>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">course_order</span>(<span class="hljs-params">courses, before</span>):  <span class="hljs-comment"># [a, b]: a first</span>
     later = [[] <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(courses)]
     waiting_for = [<span class="hljs-number">0</span>] * courses
     <span class="hljs-keyword">for</span> a, b <span class="hljs-keyword">in</span> before:
         later[a].<span class="hljs-title function_ invoke__">append</span>(b)
         waiting_for[b] += <span class="hljs-number">1</span>
     order = [i <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(courses) <span class="hljs-keyword">if</span> waiting_for[i] == <span class="hljs-number">0</span>]
-    <span class="hljs-keyword">for</span> course <span class="hljs-keyword">in</span> order:                   <span class="hljs-comment"># the list grows as we read it</span>
+    <span class="hljs-keyword">for</span> course <span class="hljs-keyword">in</span> order:  <span class="hljs-comment"># the list grows as we read it</span>
         <span class="hljs-keyword">for</span> nxt <span class="hljs-keyword">in</span> later[course]:
             waiting_for[nxt] -= <span class="hljs-number">1</span>
             <span class="hljs-keyword">if</span> waiting_for[nxt] == <span class="hljs-number">0</span>:
                 order.<span class="hljs-title function_ invoke__">append</span>(nxt)
-    <span class="hljs-keyword">return</span> order <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(order) == courses <span class="hljs-keyword">else</span> []   <span class="hljs-comment"># empty means a cycle</span></code></pre>
+    <span class="hljs-keyword">return</span> order <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(order) == courses <span class="hljs-keyword">else</span> []  <span class="hljs-comment"># empty means a cycle</span></code></pre>
 </div><p><strong>It does not fit</strong> when the links have no direction, such as friendships.</p>
 </div><div><h2 id="15-union-find">15. Union find</h2>
 <p><strong>Union find</strong> keeps track of groups, so we can join two groups and ask whether two items are in the same group.</p>
@@ -900,12 +946,14 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">countGroups</span><span class="hljs-params">(<span class="hljs-type">int</span> people, <span class="hljs-type">int</span>[][] friendships)</span> {
     <span class="hljs-type">int</span>[] <span class="hljs-variable">parent</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[people];
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; people; i++) parent[i] = i;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; people; i++) {
+        parent[i] = i;
+    }
     <span class="hljs-type">int</span> <span class="hljs-variable">groups</span> <span class="hljs-operator">=</span> people;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span>[] f : friendships) {
         <span class="hljs-type">int</span> <span class="hljs-variable">a</span> <span class="hljs-operator">=</span> find(parent, f[<span class="hljs-number">0</span>]), b = find(parent, f[<span class="hljs-number">1</span>]);
         <span class="hljs-keyword">if</span> (a != b) {
-            parent[a] = b;                       <span class="hljs-comment">// join the two groups</span>
+            parent[a] = b;  <span class="hljs-comment">// join the two groups</span>
             groups--;
         }
     }
@@ -914,7 +962,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 
 <span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">find</span><span class="hljs-params">(<span class="hljs-type">int</span>[] parent, <span class="hljs-type">int</span> x)</span> {
     <span class="hljs-keyword">while</span> (parent[x] != x) {
-        parent[x] = parent[parent[x]];           <span class="hljs-comment">// shorten the path</span>
+        parent[x] = parent[parent[x]];  <span class="hljs-comment">// shorten the path</span>
         x = parent[x];
     }
     <span class="hljs-keyword">return</span> x;
@@ -955,7 +1003,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     <span class="hljs-keyword">for</span> a, b <span class="hljs-keyword">in</span> friendships:
         root_a, root_b = find(a), find(b)
         <span class="hljs-keyword">if</span> root_a != root_b:
-            parent[root_a] = root_b        <span class="hljs-comment"># join the two groups</span>
+            parent[root_a] = root_b  <span class="hljs-comment"># join the two groups</span>
             groups -= <span class="hljs-number">1</span>
     <span class="hljs-keyword">return</span> groups</code></pre>
 </div><p><strong>It does not fit</strong> when links are removed, or when we need the path itself.</p>
@@ -968,7 +1016,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span> {
     <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> <span class="hljs-type">Map</span>&lt;Character, Trie&gt; <span class="hljs-variable">children</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
-    <span class="hljs-keyword">private</span> <span class="hljs-type">int</span> words;                           <span class="hljs-comment">// words through here</span>
+    <span class="hljs-keyword">private</span> <span class="hljs-type">int</span> words;  <span class="hljs-comment">// words through here</span>
 
     <span class="hljs-type">void</span> <span class="hljs-title function_">add</span><span class="hljs-params">(String word)</span> {
         <span class="hljs-type">Trie</span> <span class="hljs-variable">node</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>;
@@ -982,7 +1030,9 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
         <span class="hljs-type">Trie</span> <span class="hljs-variable">node</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>;
         <span class="hljs-keyword">for</span> (<span class="hljs-type">char</span> c : prefix.toCharArray()) {
             node = node.children.get(c);
-            <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">if</span> (node == <span class="hljs-literal">null</span>) {
+                <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+            }
         }
         <span class="hljs-keyword">return</span> node.words;
     }
@@ -1019,7 +1069,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
         <span class="hljs-variable language_">self</span>.<span class="hljs-property">children</span> = {}
-        <span class="hljs-variable language_">self</span>.<span class="hljs-property">words</span> = <span class="hljs-number">0</span>                     <span class="hljs-comment"># words through here</span>
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">words</span> = <span class="hljs-number">0</span>  <span class="hljs-comment"># words through here</span>
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self, word</span>):
         node = <span class="hljs-variable language_">self</span>
@@ -1050,12 +1100,17 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 
 <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">choose</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a, <span class="hljs-type">int</span> start, <span class="hljs-type">int</span> left, List&lt;Integer&gt; picked,
                    List&lt;List&lt;Integer&gt;&gt; found)</span> {
-    <span class="hljs-keyword">if</span> (left == <span class="hljs-number">0</span>) { found.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(picked)); <span class="hljs-keyword">return</span>; }
+    <span class="hljs-keyword">if</span> (left == <span class="hljs-number">0</span>) {
+        found.add(<span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;(picked));
+        <span class="hljs-keyword">return</span>;
+    }
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> start; i &lt; a.length; i++) {
-        <span class="hljs-keyword">if</span> (a[i] &gt; left) <span class="hljs-keyword">continue</span>;
-        picked.add(a[i]);                        <span class="hljs-comment">// choose</span>
+        <span class="hljs-keyword">if</span> (a[i] &gt; left) {
+            <span class="hljs-keyword">continue</span>;
+        }
+        picked.add(a[i]);  <span class="hljs-comment">// choose</span>
         choose(a, i + <span class="hljs-number">1</span>, left - a[i], picked, found);  <span class="hljs-comment">// explore</span>
-        picked.remove(picked.size() - <span class="hljs-number">1</span>);        <span class="hljs-comment">// undo</span>
+        picked.remove(picked.size() - <span class="hljs-number">1</span>);  <span class="hljs-comment">// undo</span>
     }
 }</code></pre>
 <pre data-lang="go"><code class="hljs language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;slices&quot;</span>
@@ -1081,7 +1136,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	choose(<span class="hljs-number">0</span>, target)
 	<span class="hljs-keyword">return</span> found
 }</code></pre>
-<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">combinations</span>(<span class="hljs-params">a, target</span>):               <span class="hljs-comment"># positive numbers</span>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">combinations</span>(<span class="hljs-params">a, target</span>):  <span class="hljs-comment"># positive numbers</span>
     found, picked = [], []
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">choose</span>(<span class="hljs-params">start, left</span>):
@@ -1091,9 +1146,9 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
         <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(start, <span class="hljs-built_in">len</span>(a)):
             <span class="hljs-keyword">if</span> a[i] &gt; left:
                 <span class="hljs-keyword">continue</span>
-            picked.<span class="hljs-title function_ invoke__">append</span>(a[i])            <span class="hljs-comment"># choose</span>
-            choose(i + <span class="hljs-number">1</span>, left - a[i])     <span class="hljs-comment"># explore</span>
-            picked.<span class="hljs-title function_ invoke__">pop</span>()                   <span class="hljs-comment"># undo</span>
+            picked.<span class="hljs-title function_ invoke__">append</span>(a[i])  <span class="hljs-comment"># choose</span>
+            choose(i + <span class="hljs-number">1</span>, left - a[i])  <span class="hljs-comment"># explore</span>
+            picked.<span class="hljs-title function_ invoke__">pop</span>()  <span class="hljs-comment"># undo</span>
 
     choose(<span class="hljs-number">0</span>, target)
     <span class="hljs-keyword">return</span> found</code></pre>
@@ -1108,7 +1163,9 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">canReachEnd</span><span class="hljs-params">(<span class="hljs-type">int</span>[] jumps)</span> {
     <span class="hljs-type">int</span> <span class="hljs-variable">furthest</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; jumps.length; i++) {
-        <span class="hljs-keyword">if</span> (i &gt; furthest) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;          <span class="hljs-comment">// we cannot even get here</span>
+        <span class="hljs-keyword">if</span> (i &gt; furthest) {
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;  <span class="hljs-comment">// we cannot even get here</span>
+        }
         furthest = Math.max(furthest, i + jumps[i]);
     }
     <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
@@ -1127,7 +1184,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
     furthest = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> i, jump <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(jumps):
         <span class="hljs-keyword">if</span> i &gt; furthest:
-            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>                   <span class="hljs-comment"># we cannot even get here</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>  <span class="hljs-comment"># we cannot even get here</span>
         furthest = <span class="hljs-built_in">max</span>(furthest, i + jump)
     <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre>
 </div><p><strong>It does not fit</strong> when a good choice now can block a better result later. Before we use it, we try a small example that could break it. With coins 1, 3 and 4, taking the largest coin first gives 4 + 1 + 1 for 6, but 3 + 3 is better.</p>
@@ -1140,11 +1197,13 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
 <pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">fewestCoins</span><span class="hljs-params">(<span class="hljs-type">int</span>[] coins, <span class="hljs-type">int</span> amount)</span> {
     <span class="hljs-type">int</span>[] <span class="hljs-variable">best</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">int</span>[amount + <span class="hljs-number">1</span>];
-    Arrays.fill(best, amount + <span class="hljs-number">1</span>);               <span class="hljs-comment">// means &quot;not possible&quot;</span>
+    Arrays.fill(best, amount + <span class="hljs-number">1</span>);  <span class="hljs-comment">// means &quot;not possible&quot;</span>
     best[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
     <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">sum</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>; sum &lt;= amount; sum++) {
         <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> coin : coins) {
-            <span class="hljs-keyword">if</span> (coin &lt;= sum) best[sum] = Math.min(best[sum], best[sum - coin] + <span class="hljs-number">1</span>);
+            <span class="hljs-keyword">if</span> (coin &lt;= sum) {
+                best[sum] = Math.min(best[sum], best[sum - coin] + <span class="hljs-number">1</span>);
+            }
         }
     }
     <span class="hljs-keyword">return</span> best[amount] &gt; amount ? -<span class="hljs-number">1</span> : best[amount];
@@ -1165,7 +1224,7 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	<span class="hljs-keyword">return</span> best[amount]
 }</code></pre>
 <pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">fewest_coins</span>(<span class="hljs-params">coins, amount</span>):
-    best = [<span class="hljs-number">0</span>] + [amount + <span class="hljs-number">1</span>] * amount     <span class="hljs-comment"># amount + 1 means &quot;not possible&quot;</span>
+    best = [<span class="hljs-number">0</span>] + [amount + <span class="hljs-number">1</span>] * amount  <span class="hljs-comment"># amount + 1 means &quot;not possible&quot;</span>
     <span class="hljs-keyword">for</span> total <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, amount + <span class="hljs-number">1</span>):
         <span class="hljs-keyword">for</span> coin <span class="hljs-keyword">in</span> coins:
             <span class="hljs-keyword">if</span> coin &lt;= total:
@@ -1179,9 +1238,11 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 <p><strong>Why we need it.</strong> A hash map also works, but it takes extra memory. XOR (Exclusive OR) of two equal numbers is 0, so all pairs cancel out.</p>
 <div class="code">
 <div class="langs" role="group" aria-label="Code language"><button type="button" data-lang="java">Java</button><button type="button" data-lang="go">Go</button><button type="button" data-lang="python">Python</button></div>
-<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">onlyOnce</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a)</span> {                   <span class="hljs-comment">// others appear twice</span>
+<pre data-lang="java"><code class="hljs language-java"><span class="hljs-keyword">static</span> <span class="hljs-type">int</span> <span class="hljs-title function_">onlyOnce</span><span class="hljs-params">(<span class="hljs-type">int</span>[] a)</span> {  <span class="hljs-comment">// others appear twice</span>
     <span class="hljs-type">int</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : a) result ^= x;                 <span class="hljs-comment">// equal numbers cancel out</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> x : a) {
+        result ^= x;  <span class="hljs-comment">// equal numbers cancel out</span>
+    }
     <span class="hljs-keyword">return</span> result;
 }</code></pre>
 <pre data-lang="go"><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">onlyOnce</span><span class="hljs-params">(a []<span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> { <span class="hljs-comment">// others appear twice</span>
@@ -1191,10 +1252,10 @@ var l=localStorage.getItem('notes:code');if(["java","go","python"].indexOf(l)>=0
 	}
 	<span class="hljs-keyword">return</span> result
 }</code></pre>
-<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">only_once</span>(<span class="hljs-params">a</span>):                          <span class="hljs-comment"># others appear twice</span>
+<pre data-lang="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">only_once</span>(<span class="hljs-params">a</span>):  <span class="hljs-comment"># others appear twice</span>
     result = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> a:
-        result ^= x                        <span class="hljs-comment"># equal numbers cancel out</span>
+        result ^= x  <span class="hljs-comment"># equal numbers cancel out</span>
     <span class="hljs-keyword">return</span> result</code></pre>
 </div><p><strong>It does not fit</strong> when numbers can appear any number of times. We count them with a hash map.</p>
 </div><h2 id="problems-that-look-the-same">Problems that look the same</h2>
